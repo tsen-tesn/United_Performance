@@ -8,7 +8,8 @@ import Traffic from "./components/Traffic.jsx";
 import Footer from "./components/Footer.jsx";
 
 function App() {
-  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const path = window.location.pathname.slice(basePath.length).replace(/\/+$/, "") || "/";
   const isSchoolsPage = path === "/schools";
   const isTeamPage = path === "/team";
 

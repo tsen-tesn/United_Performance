@@ -131,7 +131,7 @@ export default function About() {
                 {section.lastSchool && (
                   <div className="about-schools-row">
                     <span>{section.lastSchool}</span>
-                    <a className="about-schools-link" href="/schools" tabIndex={expanded === section.id ? undefined : -1}>
+                    <a className="about-schools-link" href={`${import.meta.env.BASE_URL}schools`} tabIndex={expanded === section.id ? undefined : -1}>
                       參演學校 <span aria-hidden="true">→</span>
                     </a>
                   </div>
