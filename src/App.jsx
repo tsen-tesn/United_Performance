@@ -6,6 +6,7 @@ import Team from "./components/Team.jsx";
 import Program from "./components/Program.jsx";
 import Traffic from "./components/Traffic.jsx";
 import Footer from "./components/Footer.jsx";
+import PageLoader from "./components/PageLoader.jsx";
 
 function App() {
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -15,6 +16,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <PageLoader />
       <Header />
       <main>
         {isSchoolsPage ? <Schools /> : isTeamPage ? <Team /> : (
