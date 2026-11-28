@@ -4,5 +4,5 @@ export default defineConfig({
   esbuild: {
     jsx: "automatic",
   },
-  base: '/tsen-tesn/',
+  base: '/United_Performance/',
 });
