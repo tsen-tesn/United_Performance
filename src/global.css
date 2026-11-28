@@ -1,0 +1,106 @@
+:root {
+  font-family: "Trykker", "Noto Serif TC", "Songti TC", serif;
+  font-synthesis: none;
+  color: #202124;
+  background: #e9ecea;
+  --pine: #023020;
+  --deep: #173f34;
+  --sage: #90a699;
+  --cream: #f3f0e9;
+  --card: #eaeff3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #d6a879;
+  outline-offset: 3px;
+}
+
+.site-shell {
+  width: min(100%, 428px);
+  margin: 0 auto;
+  background: white;
+  min-height: 100vh;
+  box-shadow: 0 0 24px #00000012;
+}
+
+.section-spacing {
+  padding: 42px 19px 38px;
+}
+
+.section-heading {
+  color: var(--pine);
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 4.32px;
+  margin: 0 0 28px 13px;
+  text-shadow: 0 4px 4px #0003;
+}
+
+.section-heading::after {
+  display: block;
+  content: "";
+  width: 134px;
+  border-bottom: 1px solid var(--pine);
+  margin-top: 9px;
+}
+
+.placeholder-section {
+  background: #f9f8f5;
+}
+
+.placeholder-section:nth-of-type(odd) {
+  background: #fff;
+}
+
+.pending-content {
+  min-height: 180px;
+  border: 1px dashed #aebeb4;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #405a52;
+  text-align: center;
+}
+
+.pending-content p {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.pending-content small {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}

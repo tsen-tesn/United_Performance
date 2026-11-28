@@ -1,0 +1,316 @@
+.about-section {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  background: #f6f4ed;
+}
+
+.about-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #f4ebd84a;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px #193c321a;
+  transition: box-shadow .3s ease, transform .3s ease;
+}
+
+.about-tile::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 88% 18%, #f4ebd81a, transparent 46%);
+  content: "";
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .about-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px #193c3222;
+  }
+}
+
+.about-summary > img,
+.about-summary > span {
+  opacity: .2;
+  transform: translateY(32px);
+  transition: opacity .85s ease, transform .85s ease;
+}
+
+.about-tile.is-visible .about-summary > img,
+.about-tile.is-visible .about-summary > span,
+.about-tile:focus-within .about-summary > img,
+.about-tile:focus-within .about-summary > span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-tile.is-visible:nth-child(2) .about-summary > * {
+  transition-delay: .18s;
+}
+
+.about-tile.is-visible:nth-child(3) .about-summary > * {
+  transition-delay: .36s;
+}
+
+.about-concert {
+  background: linear-gradient(145deg, #8cbcb2, #2A5B51);
+}
+
+.about-philosophy {
+  background: linear-gradient(140deg, #587F6B, #244738);
+}
+
+.about-conductor {
+  background: linear-gradient(155deg, #627E7C, #203C40);
+}
+
+.about-summary {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  height: 200px;
+  padding: 20px 24px;
+  color: #f4ebd8;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 3.5px;
+  text-shadow: 0 2px 6px #0003;
+  cursor: pointer;
+  transition: height .35s ease;
+}
+
+.has-expanded .about-tile:not(.expanded) .about-summary {
+  height: 180px;
+}
+
+.about-summary.right {
+  flex-direction: row-reverse;
+}
+
+.about-summary > span {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-summary-indicator {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border: 1px solid #f4ebd86b;
+  border-radius: 50%;
+  background-color: #f4ebd817;
+  transition: background-color .25s ease;
+}
+
+.about-summary-indicator::before {
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid #f4ebd8;
+  border-right: 1.5px solid #f4ebd8;
+  content: "";
+  transform: translateX(-1px) rotate(45deg);
+  transition: transform .25s ease;
+}
+
+.about-tile.expanded .about-summary-indicator {
+  background-color: #f4ebd82b;
+}
+
+.about-tile.expanded .about-summary-indicator::before {
+  transform: translateX(-1px) rotate(135deg);
+}
+
+.about-photo {
+  width: 130px;
+  height: 130px;
+  flex: 0 0 130px;
+  object-fit: cover;
+  border: 1px solid #f4ebd86b;
+  border-radius: 50%;
+  box-shadow: 0 5px 14px #0003;
+  transition: transform .35s ease;
+}
+
+.about-tile.expanded .about-photo {
+  transform: scale(1.04);
+}
+
+.about-concert .about-photo {
+  object-fit: contain;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.about-detail-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .35s ease;
+}
+
+.about-tile.expanded .about-detail-panel {
+  grid-template-rows: 1fr;
+}
+
+.about-detail-viewport {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.about-detail {
+  white-space: pre-line;
+  color: #1d3028;
+  background: linear-gradient(135deg, #f8f2e5ed, #eee4cfed);
+  border: 1px solid #fff9e0a6;
+  border-radius: 12px;
+  box-shadow: inset 0 1px #fff9e0;
+  font-size: 13px;
+  letter-spacing: 1px;
+  line-height: 2.15;
+  margin: 0 12px 12px;
+  padding: 17px 18px;
+  max-height: 230px;
+  overflow: auto;
+}
+
+.about-concert .about-detail {
+  max-height: none;
+  overflow: visible;
+}
+
+.about-schools-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.about-schools-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: -4px 0 -4px auto;
+  padding: 8px;
+  border-radius: 999px;
+  background: #244738;
+  color: #f4ebd8;
+  font-size: 12px;
+  line-height: 1.4;
+  text-decoration: none;
+  box-shadow: 0 3px 8px #173f3426;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.about-schools-link::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.about-schools-link:hover {
+  background: #356451;
+  transform: translateY(-1px);
+}
+
+.about-conductor .about-detail-viewport {
+  position: relative;
+}
+
+.about-conductor .about-detail {
+  padding-right: 32px;
+  scrollbar-width: none;
+}
+
+.about-conductor .about-detail::-webkit-scrollbar {
+  display: none;
+}
+
+.about-detail-heading {
+  margin: 0 0 4px;
+  color: #173f34;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #173f3426;
+}
+
+.about-detail-text {
+  margin: 0;
+}
+
+.about-detail-text + .about-detail-heading {
+  margin-top: 16px;
+}
+
+.about-scroll-track {
+  position: absolute;
+  top: 16px;
+  right: 26px;
+  bottom: 36px;
+  width: 4px;
+  border-radius: 999px;
+  background: #1d30281a;
+  pointer-events: none;
+}
+
+.about-scroll-thumb {
+  position: absolute;
+  width: 100%;
+  border-radius: inherit;
+  background: #1d302875;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-summary > img,
+  .about-summary > span {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .about-summary {
+    gap: 12px;
+    padding-inline: 15px;
+    letter-spacing: 3px;
+    font-size: 21px;
+  }
+  .about-summary > span {
+    gap: 8px;
+  }
+  .about-summary-indicator {
+    width: 25px;
+    height: 25px;
+    flex-basis: 25px;
+  }
+  .about-photo {
+    width: 104px;
+    height: 104px;
+    flex-basis: 104px;
+  }
+}
+
+@media (max-width: 340px) {
+  .about-summary,
+  .about-summary.right {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px;
+  }
+}

@@ -1,0 +1,13 @@
+.image-placeholder {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#e4e9e9,#cfd9d9);
+  color: #687877;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.image-placeholder span {
+  padding: 7px;
+  text-align: center;
+}
