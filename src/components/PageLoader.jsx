@@ -11,13 +11,16 @@ const loaderShownKey = "page-loader-shown";
 export default function PageLoader() {
   const [leaving, setLeaving] = useState(false);
   const [mounted, setMounted] = useState(() => {
-    if (window.sessionStorage.getItem(loaderShownKey)) return false;
-    window.sessionStorage.setItem(loaderShownKey, "true");
-    return true;
+    const navigation = window.performance.getEntriesByType("navigation")[0];
+    const isReload = navigation?.type === "reload";
+    const hasShown = window.sessionStorage.getItem(loaderShownKey) === "true";
+    return isReload || !hasShown;
   });
 
   useEffect(() => {
     if (!mounted) return undefined;
+
+    window.sessionStorage.setItem(loaderShownKey, "true");
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setMounted(false);
