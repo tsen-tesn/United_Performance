@@ -27,6 +27,7 @@
   border: 1px solid #f3ead622;
   border-radius: 50%;
   box-shadow: 0 0 0 22px #f3ead608, 0 0 0 48px #f3ead606;
+  transform: translateY(-30px);
 }
 
 .hero-art::after {
@@ -133,7 +134,7 @@
 
 .hero-title {
   margin: 0 auto;
-  width: min(100%, 280px);
+  width: min(100%, 245px);
   transform: translate(10px, 12px);
 }
 
@@ -174,6 +175,23 @@
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   animation: arrow-bob 1.6s ease-in-out infinite;
+}
+
+.event-info {
+  margin-top: 16px;
+  color: #f3ead6;
+  text-shadow: 0 1px 5px #061b16;
+}
+
+.event-info p {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+
+.event-info p + p {
+  margin-top: 6px;
 }
 
 @keyframes hero-appear {

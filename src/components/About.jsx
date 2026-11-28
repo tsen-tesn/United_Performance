@@ -26,6 +26,7 @@ const sections = [
 
   { id: "conductor",
     label: "指揮介紹",
+    name: "賴宥菖",
     detail: <>
       <h3 className="about-detail-heading">學歷</h3>
       <p className="about-detail-text">{`國立臺灣大學 醫學工程研究所（就讀中）
@@ -109,7 +110,12 @@ export default function About() {
           <button className={`about-summary ${section.imageSide}`} type="button" aria-expanded={expanded === section.id} aria-controls={`about-detail-${section.id}`} onClick={() => setExpanded((current) => current === section.id ? null : section.id)}>
             <img className="about-photo" src={section.image} alt={section.label} />
             <span>
-              {section.label}
+              <span className="about-summary-label">
+                {section.label}
+                {section.name && expanded === section.id && (
+                  <span className="about-conductor-name">{section.name}</span>
+                )}
+              </span>
               <span className="about-summary-indicator" aria-hidden="true" />
             </span>
           </button>
