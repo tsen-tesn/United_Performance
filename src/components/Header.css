@@ -4,15 +4,7 @@
   z-index: 20;
   background: linear-gradient(110deg, #fffdf7 0%, #f5f5e9 100%);
   border-bottom: 1px solid #e7e5d8;
-  box-shadow: 0 3px 12px #163c2a16;
-}
-
-.site-header::before {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(90deg, #214e34 0%, #718d61 58%, #d2aa68 100%);
-  content: "";
+  box-shadow: 0 4px 10px #173f3430;
 }
 
 .header-inner {
@@ -156,12 +148,11 @@
 
 .menu-panel a {
   display: flex;
-  min-height: 34px;
+  min-height: 38px;
   align-items: center;
-  padding: 7px 10px;
-  border: 1px solid #e9e8de;
-  border-radius: 8px;
-  background: #fff;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e9e8de;
+  background: transparent;
   color: #214e34;
   text-decoration: none;
   letter-spacing: 1px;
@@ -169,9 +160,12 @@
   transition: background .2s, border-color .2s;
 }
 
+.menu-panel a:last-child {
+  border-bottom: 0;
+}
+
 .menu-panel a:hover {
-  border-color: #cbd6c7;
-  background: #edf2e9;
+  background: #edf2e980;
 }
 
 @media (max-width: 380px) {
