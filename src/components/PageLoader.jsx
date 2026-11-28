@@ -6,12 +6,19 @@ import leaf4 from "../assets/leaf/leaf_4.png";
 import leaf5 from "../assets/leaf/leaf_5.png";
 
 const leaves = [leaf1, leaf2, leaf3, leaf4, leaf5];
+const loaderShownKey = "page-loader-shown";
 
 export default function PageLoader() {
   const [leaving, setLeaving] = useState(false);
-  const [mounted, setMounted] = useState(true);
+  const [mounted, setMounted] = useState(() => {
+    if (window.sessionStorage.getItem(loaderShownKey)) return false;
+    window.sessionStorage.setItem(loaderShownKey, "true");
+    return true;
+  });
 
   useEffect(() => {
+    if (!mounted) return undefined;
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setMounted(false);
       return undefined;
@@ -24,7 +31,7 @@ export default function PageLoader() {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(removeTimer);
     };
-  }, []);
+  }, [mounted]);
 
   if (!mounted) return null;
 
