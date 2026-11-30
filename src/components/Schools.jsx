@@ -1,19 +1,56 @@
 import { useState } from "react";
 import { schools } from "../data/content.js";
+import leaf1 from "../assets/leaf/leaf_1.png";
+import leaf2 from "../assets/leaf/leaf_2.png";
+import leaf3 from "../assets/leaf/leaf_3.png";
+import leaf4 from "../assets/leaf/leaf_4.png";
+import wind1 from "../assets/wind/wind_1.png";
+import wind2 from "../assets/wind/wind_2.png";
 import Placeholder from "./Placeholder.jsx";
 import Modal from "./Modal.jsx";
 export default function Schools() {
   const [selected, setSelected] = useState(null);
   return (
     <section id="schools" className="schools-section section-spacing">
-      <h2 className="section-heading">參演學校</h2>
-      <div className="school-list">
-        {schools.map((school) => (
-          <button type="button" key={school.id} className="school-card" onClick={() => setSelected(school)} aria-label={`查看${school.name}介紹`}>
-            {school.image ? <img src={school.image} alt={`${school.name}社團照片`} className={`school-card-image${school.id === "sizhu" ? " school-photo-bright" : ""}`} /> : <Placeholder className="school-card-image" label={`${school.name}照片待補`} />}
-            <div className="school-card-info"><h3>{school.name}</h3><p>{school.university}</p></div>
-          </button>
-        ))}
+      <header className="schools-intro">
+        <img className="schools-intro-wind" src={wind1} alt="" />
+        <img className="schools-intro-leaf schools-intro-leaf-one" src={leaf1} alt="" />
+        <img className="schools-intro-leaf schools-intro-leaf-two" src={leaf3} alt="" />
+        <div className="schools-intro-copy">
+          <p className="schools-intro-eyebrow">風行春漾・115-1 北部大專院校聯合公演</p>
+          <h2 className="schools-intro-title">參演學校</h2>
+          <p className="schools-intro-description">來自不同校園的國樂社，在春漾樂聲中相聚。</p>
+        </div>
+      </header>
+      <div className="schools-gallery">
+          <div className="schools-gallery-art" aria-hidden="true">
+            <img className="schools-gallery-wind schools-gallery-wind-top" src={wind2} alt="" />
+            <img className="schools-gallery-wind schools-gallery-wind-bottom" src={wind1} alt="" />
+            <img className="schools-gallery-leaf schools-gallery-leaf-one" src={leaf2} alt="" />
+            <img className="schools-gallery-leaf schools-gallery-leaf-two" src={leaf4} alt="" />
+            <img className="schools-gallery-leaf schools-gallery-leaf-three" src={leaf3} alt="" />
+          </div>
+          <div className="school-list">
+            {schools.map((school, index) => (
+              <div className="school-card-item" key={school.id}>
+                <button type="button" className="school-card" onClick={() => setSelected(school)} aria-label={`查看${school.name}介紹`}>
+                  {school.image ? <img src={school.image} alt={`${school.name}社團照片`} className={`school-card-image${school.id === "sizhu" ? " school-photo-bright" : ""}`} /> : <Placeholder className="school-card-image" label={`${school.name}照片待補`} />}
+                  <div className="school-card-info">
+                    <img className="school-card-leaf" src={leaf4} alt="" />
+                    <h3>{school.name}</h3>
+                    <p>{school.university}</p>
+                  </div>
+                </button>
+                {index < schools.length - 1 && (
+                  <div className="school-card-separator" aria-hidden="true">
+                    <span />
+                    <img src={leaf2} alt="" />
+                    <span />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
       </div>
       {selected && <Modal title={`${selected.name}介紹`} className="school-modal" onClose={() => setSelected(null)}>
         <div className="school-modal-header">

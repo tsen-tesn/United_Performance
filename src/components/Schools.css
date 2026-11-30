@@ -1,29 +1,227 @@
 .schools-section {
-  background: #fff;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 100% 20%, #90a69940, transparent 42%),
+    radial-gradient(ellipse at 0% 72%, #91aa9730, transparent 38%),
+    linear-gradient(180deg, #f0f4ef 0%, #e5eee7 38%, #f3f6f1 70%, #e3ece5 100%);
+}
+
+.schools-intro {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 184px;
+  margin: -42px -19px 34px;
+  padding: 28px 32px;
+  overflow: hidden;
+  color: #f3ead6;
+  background:
+    radial-gradient(ellipse at 82% 8%, #426d53 0%, transparent 52%),
+    linear-gradient(145deg, #173f34 0%, #0c3025 72%, #09281f 100%);
+}
+
+.schools-intro::after {
+  position: absolute;
+  z-index: -1;
+  top: -90px;
+  right: -56px;
+  width: 250px;
+  aspect-ratio: 1;
+  border: 1px solid #f3ead633;
+  border-radius: 50%;
+  box-shadow: 0 0 0 20px #f3ead60b, 0 0 0 42px #f3ead608;
+  content: "";
+}
+
+.schools-intro-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.schools-intro-eyebrow {
+  margin: 0 0 9px;
+  color: #e7d9b7;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.schools-intro-title {
+  width: fit-content;
+  margin: 0;
+  color: #f3ead6;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 6px;
+  text-shadow: 0 4px 8px #061b1670;
+}
+
+.schools-intro-title::after {
+  display: block;
+  width: 98px;
+  margin-top: 9px;
+  border-bottom: 1px solid #a9c5b1;
+  content: "";
+}
+
+.schools-intro-description {
+  margin: 13px 0 0;
+  color: #f3ead6d9;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.schools-intro-wind,
+.schools-intro-leaf {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.schools-intro-wind {
+  top: -12px;
+  right: -70px;
+  width: 270px;
+  opacity: .25;
+  transform: rotate(8deg);
+}
+
+.schools-intro-leaf {
+  width: 42px;
+  opacity: .42;
+  filter: drop-shadow(0 5px 8px #081e1866);
+}
+
+.schools-intro-leaf-one {
+  right: 15%;
+  bottom: 12px;
+  transform: rotate(26deg);
+}
+
+.schools-intro-leaf-two {
+  top: 24px;
+  right: 9%;
+  width: 32px;
+  transform: rotate(-24deg);
 }
 
 .school-list {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: 78px;
+  gap: 0;
+}
+
+.school-card-item {
+  display: grid;
+}
+
+.school-card-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 54px;
+}
+
+.school-card-separator span {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #6d8d78);
+}
+
+.school-card-separator span:last-child {
+  transform: rotate(180deg);
+}
+
+.school-card-separator img {
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+  opacity: .9;
+  filter: drop-shadow(0 2px 4px #173f3440);
+}
+
+.schools-gallery {
+  position: relative;
+  isolation: isolate;
+}
+
+.schools-gallery-art {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.schools-gallery-wind,
+.schools-gallery-leaf {
+  position: absolute;
+}
+
+.schools-gallery-wind {
+  width: min(132%, 520px);
+  opacity: .13;
+}
+
+.schools-gallery-wind-top {
+  top: 8%;
+  right: -48%;
+}
+
+.schools-gallery-wind-bottom {
+  bottom: 12%;
+  left: -48%;
+  transform: rotate(180deg);
+}
+
+.schools-gallery-leaf {
+  width: 38px;
+  opacity: .32;
+  filter: drop-shadow(0 5px 8px #081e1830);
+}
+
+.schools-gallery-leaf-one {
+  top: 11%;
+  left: 2%;
+  transform: rotate(-35deg);
+}
+
+.schools-gallery-leaf-two {
+  top: 46%;
+  right: 1%;
+  width: 30px;
+  transform: rotate(24deg);
+}
+
+.schools-gallery-leaf-three {
+  right: 6%;
+  bottom: 8%;
+  transform: rotate(-18deg);
 }
 
 .school-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   border: none;
   padding: 0;
   text-align: left;
-  background: var(--card);
-  border-radius: 10px;
+  background: #f0f2ed;
+  border-radius: 14px;
   width: 100%;
   height: 291px;
-  box-shadow: 4px 4px 4px #0004;
+  box-shadow: 0 10px 24px #173f3421, 0 2px 6px #173f3415;
   cursor: pointer;
   overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .school-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px #173f3428, 0 3px 8px #173f341a;
 }
 
 .school-card-image {
@@ -39,34 +237,49 @@
 
 .school-card-info {
   flex: 1;
-  background: var(--card);
+  position: relative;
+  background: linear-gradient(115deg, #edf3ee 0%, #dfeae2 100%);
   padding: 17px 18px;
   margin-top: -25px;
-  position: relative;
   min-height: 85px;
 }
 
+.school-card-leaf {
+  position: absolute;
+  right: 16px;
+  bottom: 8px;
+  width: 48px;
+  opacity: .2;
+  filter: drop-shadow(0 3px 4px #173f3426);
+  pointer-events: none;
+}
+
 .school-card-info h3 {
+  position: relative;
+  z-index: 1;
   margin: 0 0 13px;
   font-size: 22px;
   font-weight: 400;
   letter-spacing: 2.2px;
-  color: #202124;
+  color: #173f34;
   line-height: 1;
 }
 
 .school-card-info p {
+  position: relative;
+  z-index: 1;
   margin: 0;
   font-size: 16px;
   letter-spacing: 2.4px;
-  color: #74777d;
+  color: #718078;
 }
 
 .school-modal {
-  width: min(430px, 100%);
-  max-height: min(86vh, 720px);
-  padding: 30px 26px 22px;
+  width: min(390px, calc(100vw - 72px));
+  max-height: min(68dvh, 560px);
+  padding: 26px 24px 18px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: #faf7f2;
   border: 1px solid #e8e2d9;
   border-radius: 24px;
@@ -115,7 +328,7 @@
 
 .school-modal-photo {
   width: 100%;
-  height: 190px;
+  height: 150px;
   object-fit: cover;
   border-radius: 14px;
   background: #eef1f5;
@@ -159,6 +372,17 @@
 }
 
 @media (max-width: 380px) {
+  .schools-intro {
+    min-height: 172px;
+    padding: 25px 26px;
+  }
+  .schools-intro-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+  .schools-intro-description {
+    font-size: 11px;
+  }
   .school-card-info h3 {
     font-size: 20px;
   }
@@ -166,12 +390,12 @@
     font-size: 14px;
   }
   .school-modal {
-    padding: 24px 18px 18px;
+    padding: 22px 18px 16px;
   }
   .school-modal-header h2 {
     font-size: 20px;
   }
   .school-modal-photo {
-    height: 165px;
+    height: 130px;
   }
 }
