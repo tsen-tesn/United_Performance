@@ -1,12 +1,19 @@
 // 集中管理可自行修改的文字與素材路徑。
 // 圖片放在 src/assets/，然後 import 後填入 image 欄位；未提供圖片時顯示佔位框。
+import school1Image from "../assets/school/school_1.jpg";
+import school2Image from "../assets/school/school_2.jpg";
+import school3Image from "../assets/school/school_3.jpg";
+import school4Image from "../assets/school/school_4.JPG";
+import school5Image from "../assets/school/school_5.png";
+import school6Image from "../assets/school/school_6.jpg";
+
 export const schools = [
-  { id: "yuhong", name: "玉虹國樂社", university: "國立臺北科技大學", image: null, description: "學校與社團介紹待補。", logo: null },
-  { id: "lanxuan", name: "嵐軒國樂社", university: "國立臺北商業大學", image: null, description: "學校與社團介紹待補。", logo: null },
-  { id: "xianchi", name: "咸池國樂社", university: "國立陽明交通大學", image: null, description: "學校與社團介紹待補。", logo: null },
-  { id: "feixue", name: "霏雪國樂社", university: "臺北醫學大學", image: null, description: "學校與社團介紹待補。", logo: null },
-  { id: "zhuxuan", name: "筑軒國樂社", university: "國立臺灣科技大學", image: null, description: "學校與社團介紹待補。", logo: null },
-  { id: "sizhu", name: "絲竹國樂社", university: "國立臺灣海洋大學", image: null, description: "學校與社團介紹待補。", logo: null },
+  { id: "yuhong", name: "玉虹國樂社", university: "國立臺北科技大學", image: school1Image, description: "學校與社團介紹待補。", logo: null },
+  { id: "lanxuan", name: "嵐軒國樂社", university: "國立臺北商業大學", image: school2Image, description: "學校與社團介紹待補。", logo: null },
+  { id: "xianchi", name: "咸池國樂社", university: "國立陽明交通大學", image: school3Image, description: "學校與社團介紹待補。", logo: null },
+  { id: "feixue", name: "霏雪國樂社", university: "臺北醫學大學", image: school4Image, description: "學校與社團介紹待補。", logo: null },
+  { id: "zhuxuan", name: "筑軒國樂社", university: "國立臺灣科技大學", image: school5Image, description: "學校與社團介紹待補。", logo: null },
+  { id: "sizhu", name: "絲竹國樂社", university: "國立臺灣海洋大學", image: school6Image, description: "學校與社團介紹待補。", logo: null },
 ];
 
 export const pieces = [

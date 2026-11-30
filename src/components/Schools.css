@@ -8,6 +8,8 @@
 }
 
 .school-card {
+  display: flex;
+  flex-direction: column;
   border: none;
   padding: 0;
   text-align: left;
@@ -29,10 +31,14 @@
   width: 100%;
   display: block;
   object-fit: cover;
-  border-radius: 10px 10px 0 0;
+}
+
+.school-photo-bright {
+  filter: brightness(1.25);
 }
 
 .school-card-info {
+  flex: 1;
   background: var(--card);
   padding: 17px 18px;
   margin-top: -25px;

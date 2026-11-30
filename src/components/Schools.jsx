@@ -10,7 +10,7 @@ export default function Schools() {
       <div className="school-list">
         {schools.map((school) => (
           <button type="button" key={school.id} className="school-card" onClick={() => setSelected(school)} aria-label={`查看${school.name}介紹`}>
-            {school.image ? <img src={school.image} alt={`${school.name}社團照片`} className="school-card-image" /> : <Placeholder className="school-card-image" label={`${school.name}照片待補`} />}
+            {school.image ? <img src={school.image} alt={`${school.name}社團照片`} className={`school-card-image${school.id === "sizhu" ? " school-photo-bright" : ""}`} /> : <Placeholder className="school-card-image" label={`${school.name}照片待補`} />}
             <div className="school-card-info"><h3>{school.name}</h3><p>{school.university}</p></div>
           </button>
         ))}
@@ -21,7 +21,7 @@ export default function Schools() {
           <p className="school-modal-university">{selected.name}</p>
           {selected.logo && <img className="school-modal-logo" src={selected.logo} alt={`${selected.name} Logo`} />}
         </div>
-        {selected.image ? <img className="school-modal-photo" src={selected.image} alt={`${selected.name}照片`} /> : <Placeholder className="school-modal-photo" label="社團照片待補" />}
+        {selected.image ? <img className={`school-modal-photo${selected.id === "sizhu" ? " school-photo-bright" : ""}`} src={selected.image} alt={`${selected.name}照片`} /> : <Placeholder className="school-modal-photo" label="社團照片待補" />}
         <div className="school-modal-content">
           <h3>社團介紹</h3>
           <p className="modal-description">{selected.description}</p>
