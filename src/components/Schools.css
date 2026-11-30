@@ -310,8 +310,12 @@
 }
 
 .school-modal:focus {
-  outline: 3px solid #6d8d78;
-  outline-offset: 3px;
+  outline: none;
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#faf7f2, #faf7f2) padding-box,
+    linear-gradient(135deg, #a8c6ae 0%, #6d8d78 34%, #d2e1cd 58%, #496a57 100%) border-box;
+  box-shadow: 0 18px 45px #0004, 0 0 18px #6d8d7850;
 }
 
 .school-modal .modal-close {
