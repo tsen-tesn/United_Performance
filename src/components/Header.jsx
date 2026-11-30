@@ -17,7 +17,6 @@ export default function Header() {
           </span>
           <span className="brand-copy">
             <span className="brand-name">風行春漾</span>
-            <span className="brand-caption">北部大專聯合國樂公演</span>
           </span>
         </a>
         <button type="button" className={`menu-toggle ${open ? "is-open" : ""}`} aria-label={open ? "關閉選單" : "開啟選單"} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen((value) => !value)}>
