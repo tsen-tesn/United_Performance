@@ -6,6 +6,21 @@ import school3Image from "../assets/school/school_3.jpg";
 import school4Image from "../assets/school/school_4.JPG";
 import school5Image from "../assets/school/school_5.png";
 import school6Image from "../assets/school/school_6.jpg";
+import schoolLogo1 from "../assets/logo/display/logo_1.png";
+import schoolLogo2 from "../assets/logo/display/logo_2.png";
+import schoolLogo3 from "../assets/logo/display/logo_3.png";
+import schoolLogo4 from "../assets/logo/logo_4.png";
+import schoolLogo5 from "../assets/logo/display/logo_5.png";
+import schoolLogo6 from "../assets/logo/logo_6.png";
+
+const schoolLogos = [
+  schoolLogo1,
+  schoolLogo2,
+  schoolLogo3,
+  schoolLogo4,
+  schoolLogo5,
+  schoolLogo6,
+];
 
 export const schools = [
   { id: "yuhong", name: "玉虹國樂社", university: "國立臺北科技大學", image: school1Image, description: "國立臺北科技大學玉虹國樂社致力於推廣國樂文化，讓傳統音樂在年輕世代中延續與創新。社團以團體合奏為核心，透過日常團練、校內外演出與比賽培養默契、累積舞台經驗。我們不僅是學習樂器的社團，更是愛樂者交流的平台，積極與各大專院校跨校合作，讓國樂走出校園。秉持「玉虹」對音樂的熱愛，我們期待以屬於年輕世代的方式，讓國樂被更多人聽見與看見。", clubNaming: "「玉」在中國人心中一直是美好、吉祥的象徵，有所謂「玉子藏珠玉，諸侯藏金石」之謂。\n「虹」則一直是人們心中美麗而絢麗的記憶，雖然虹的出現總是稍縱即逝，但在出現的瞬間，卻能捕捉住一個光輝的永遠，徘徊心中久久不去。", schoolDescription: "國立臺北科技大學坐落於臺北市中心，具悠久歷史與工科傳統，致力於技術創新魚全人教育，在扎實的工程與專業領域之外，亦重視人文素養與藝術多元發展。", logo: null },
@@ -14,10 +29,11 @@ export const schools = [
   { id: "feixue", name: "霏雪國樂社", university: "臺北醫學大學", image: school4Image, description: "「絲竹有韻，知音相逢。」飛雪國樂社由一群熱愛國樂、珍惜傳統音樂文化的學生組成，因音樂相聚，以樂會友。我們致力於傳承國樂之美，並打造交流與學習的空間，讓不同背景、不同演奏經驗的同學，都能在音樂中找到歸屬。對我們而言，國樂不僅是演奏藝術更是情感的交流與文化的延續。我們期望透過音樂凝聚彼此，讓傳統躍升持續綻放新的生命力。", logo: null },
   { id: "zhuxuan", name: "筑軒國樂社", university: "國立臺灣科技大學", image: school5Image, description: "國立臺灣科技大學筑軒國樂社成立於民國六十六年，現有約二十名社員，編制涵蓋吹管、拉弦、彈撥、打擊、低音五大聲部，以精緻細膩的絲竹室內樂為主。社團在深耕經典傳統曲目之餘，亦積極嘗試流行改編與社員原創作品，展現多元風貌。秉持「筑夢樂章、以樂會友」的精神，社員以嚴謹態度與熱忱面對每次練習與演出，期盼透過舞台歷練突破自我，將國樂之美深刻傳遞給每一位聽眾。", logo: null },
   { id: "sizhu", name: "絲竹國樂社", university: "國立臺灣海洋大學", image: school6Image, description: "國立臺灣海洋大學絲竹國樂社致力於推廣傳統音樂文化，讓國樂在校園中綻放新生命。社團以合奏為核心，曲風涵蓋傳統經典與現代創新；社員透過日常團練、校內外演出與跨校交流，從生疏走向默契，在舞台歷練中累積珍貴回憶。「絲竹」不僅匯聚不同背景的愛樂者建立深厚情誼，更期盼如海洋容納百川般，在傳承底蘊的同時注入年輕活力，於海風與樂聲交織的歲月裡，奏出屬於海大絲竹的青春樂章。", logo: null },
-].map((school) => ({
+].map((school, index) => ({
   ...school,
   clubNaming: school.clubNaming ?? "",
   schoolDescription: school.schoolDescription ?? "",
+  logo: school.logo ?? schoolLogos[index],
 }));
 
 export const pieces = [

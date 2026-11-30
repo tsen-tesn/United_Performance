@@ -212,7 +212,7 @@
   background: #fff;
   border-radius: 14px;
   width: 100%;
-  height: 291px;
+  height: 303px;
   box-shadow: 0 10px 24px #173f3421, 0 2px 6px #173f3415;
   cursor: pointer;
   overflow: hidden;
@@ -238,26 +238,17 @@
 .school-card-info {
   flex: 1;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: #fff;
-  padding: 17px 18px;
+  padding: 24px 18px 20px;
   margin-top: -25px;
   min-height: 85px;
 }
 
-.school-card-leaf {
-  position: absolute;
-  right: 16px;
-  bottom: 8px;
-  width: 48px;
-  opacity: .12;
-  filter: grayscale(1) brightness(.75) drop-shadow(0 3px 4px #173f3418);
-  pointer-events: none;
-}
-
 .school-card-info h3 {
-  position: relative;
-  z-index: 1;
-  margin: 0 0 13px;
+  margin: 0 0 8px;
   font-size: 22px;
   font-weight: 400;
   letter-spacing: 2.2px;
@@ -265,9 +256,41 @@
   line-height: 1;
 }
 
-.school-card-info p {
-  position: relative;
-  z-index: 1;
+.school-card-university-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 44px;
+  min-height: 44px;
+  gap: 8px;
+  transform: translateY(-6px);
+}
+
+.school-card-logo-frame {
+  display: flex;
+  flex: 0 0 88px;
+  align-items: flex-end;
+  justify-content: center;
+  width: 88px;
+  height: 48px;
+  overflow: hidden;
+}
+
+.school-card-logo {
+  max-width: 56px;
+  max-height: 48px;
+  object-fit: contain;
+  opacity: .34;
+  filter: brightness(0);
+  pointer-events: none;
+}
+
+.school-card-logo-original-color,
+.school-modal-logo-original-color {
+  filter: none;
+}
+
+.school-card-university-row p {
   margin: 0;
   font-size: 16px;
   letter-spacing: 2.4px;
@@ -294,14 +317,22 @@
 }
 
 .school-modal-header {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px;
+  grid-template-areas:
+    "university logo"
+    "club logo";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 0;
   flex: 0 0 auto;
-  padding: 17px 72px 17px 0;
+  padding: 17px 0;
   margin: 0 -2px 14px;
   border-bottom: 1px solid #d5d9dc;
 }
 
 .school-modal-header h2 {
+  grid-area: university;
   margin: 0 0 4px;
   color: #263c4b;
   font-size: 23px;
@@ -311,6 +342,7 @@
 }
 
 .school-modal-university {
+  grid-area: club;
   margin: 0;
   color: #718294;
   font-size: 17px;
@@ -318,13 +350,18 @@
 }
 
 .school-modal-logo {
-  position: absolute;
-  right: 0;
-  bottom: 3px;
-  width: 62px;
-  max-height: 62px;
+  grid-area: logo;
+  justify-self: center;
+  transform: translateX(-12px);
+  width: 52px;
+  max-height: 52px;
   object-fit: contain;
-  opacity: .8;
+  opacity: .45;
+  filter: brightness(0);
+}
+
+.school-modal-logo-original-color {
+  filter: none;
 }
 
 .school-modal-photo {
@@ -432,8 +469,20 @@
   .school-card-info h3 {
     font-size: 20px;
   }
-  .school-card-info p {
+  .school-card-university-row p {
     font-size: 14px;
+  }
+  .school-card-logo {
+    max-width: 48px;
+    max-height: 48px;
+  }
+  .school-card-logo-frame {
+    flex-basis: 74px;
+    width: 74px;
+  }
+  .school-card-university-row {
+    height: 44px;
+    min-height: 44px;
   }
   .school-modal {
     padding: 22px 18px 16px;

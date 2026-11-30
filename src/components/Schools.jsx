@@ -89,9 +89,15 @@ export default function Schools() {
                 <button type="button" className="school-card" onClick={() => setSelected(school)} aria-label={`查看${school.name}介紹`}>
                   {school.image ? <img src={school.image} alt={`${school.name}社團照片`} className={`school-card-image${school.id === "sizhu" ? " school-photo-bright" : ""}`} /> : <Placeholder className="school-card-image" label={`${school.name}照片待補`} />}
                   <div className="school-card-info">
-                    <img className="school-card-leaf" src={leaf4} alt="" />
                     <h3>{school.name}</h3>
-                    <p>{school.university}</p>
+                    <div className="school-card-university-row">
+                      <p>{school.university}</p>
+                      {school.logo && (
+                        <span className="school-card-logo-frame">
+                          <img className={`school-card-logo${school.id === "sizhu" ? " school-card-logo-original-color" : ""}`} src={school.logo} alt="" />
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </button>
                 {index < schools.length - 1 && (
@@ -105,11 +111,11 @@ export default function Schools() {
             ))}
           </div>
       </div>
-      {selected && <Modal title={`${selected.name}介紹`} className="school-modal" onClose={() => setSelected(null)}>
+      {selected && <Modal title={`${selected.name}介紹`} className="school-modal" onClose={() => setSelected(null)} showCloseButton={false}>
         <div className="school-modal-header">
           <h2>{selected.university}</h2>
           <p className="school-modal-university">{selected.name}</p>
-          {selected.logo && <img className="school-modal-logo" src={selected.logo} alt={`${selected.name} Logo`} />}
+          {selected.logo && <img className={`school-modal-logo${selected.id === "sizhu" ? " school-modal-logo-original-color" : ""}`} src={selected.logo} alt={`${selected.name} Logo`} />}
         </div>
         {selected.image ? <img className={`school-modal-photo${selected.id === "sizhu" ? " school-photo-bright" : ""}`} src={selected.image} alt={`${selected.name}照片`} /> : <Placeholder className="school-modal-photo" label="社團照片待補" />}
         <div className="school-modal-content">
