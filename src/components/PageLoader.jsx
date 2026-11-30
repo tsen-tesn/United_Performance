@@ -48,37 +48,39 @@ export default function PageLoader() {
           <path d="M0 168c190-86 320 68 510 22s340-96 520-12 280 72 410-14v156H0Z" />
         </svg>
       </div>
-      <svg className="page-loader-center-leaf" viewBox="0 0 160 190" aria-hidden="true">
-        <defs>
-          <linearGradient id="loader-leaf-fill" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#d8c18a" />
-            <stop offset="1" stopColor="#75aa9d" />
-          </linearGradient>
-          <clipPath id="loader-leaf-vein-clip" clipPathUnits="userSpaceOnUse">
+      <div className="page-loader-brand">
+        <svg className="page-loader-center-leaf" viewBox="0 0 160 190" aria-hidden="true">
+          <defs>
+            <linearGradient id="loader-leaf-fill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#d8c18a" />
+              <stop offset="1" stopColor="#75aa9d" />
+            </linearGradient>
+            <clipPath id="loader-leaf-vein-clip" clipPathUnits="userSpaceOnUse">
+              <path
+                transform="rotate(180 80 95)"
+                d="M81 10C68 20 48 29 33 45 15 64 12 86 23 106 34 127 56 145 82 172 103 150 126 133 138 110 150 88 147 66 131 47 117 31 98 18 81 10Z"
+              />
+            </clipPath>
+          </defs>
+          <g transform="rotate(180 80 95)">
             <path
-              transform="rotate(180 80 95)"
+              className="page-loader-center-leaf-shape"
               d="M81 10C68 20 48 29 33 45 15 64 12 86 23 106 34 127 56 145 82 172 103 150 126 133 138 110 150 88 147 66 131 47 117 31 98 18 81 10Z"
             />
-          </clipPath>
-        </defs>
-        <g transform="rotate(180 80 95)">
-          <path
-            className="page-loader-center-leaf-shape"
-            d="M81 10C68 20 48 29 33 45 15 64 12 86 23 106 34 127 56 145 82 172 103 150 126 133 138 110 150 88 147 66 131 47 117 31 98 18 81 10Z"
-          />
-        </g>
-        <g className="page-loader-center-leaf-veins" clipPath="url(#loader-leaf-vein-clip)">
-          <path d="M80 20c-2 47 2 98 0 148" />
-          <path d="M80 57c-4-4-8-8-12-12m12 12c4-4 8-8 12-12M80 85c-7-7-14-13-22-19m22 19c7-7 14-13 22-19M80 115c-11-8-22-16-33-24m33 24c11-8 22-16 33-24M80 145c-12-8-24-16-37-24m37 24c12-8 24-16 37-24" />
-        </g>
-      </svg>
+          </g>
+          <g className="page-loader-center-leaf-veins" clipPath="url(#loader-leaf-vein-clip)">
+            <path d="M80 20c-2 47 2 98 0 148" />
+            <path d="M80 57c-4-4-8-8-12-12m12 12c4-4 8-8 12-12M80 85c-7-7-14-13-22-19m22 19c7-7 14-13 22-19M80 115c-11-8-22-16-33-24m33 24c11-8 22-16 33-24M80 145c-12-8-24-16-37-24m37 24c12-8 24-16 37-24" />
+          </g>
+        </svg>
+        <span className="page-loader-title">風行春漾</span>
+        <span className="page-loader-caption">風起於微，水漾於宏</span>
+      </div>
       <div className="page-loader-leaves" aria-hidden="true">
         {leaves.map((leaf, index) => (
           <img key={leaf} className={`page-loader-leaf page-loader-leaf-${index + 1}`} src={leaf} alt="" />
         ))}
       </div>
-      <span className="page-loader-title">風行春漾</span>
-      <span className="page-loader-caption">風起於微，水漾於宏</span>
     </div>
   );
 }

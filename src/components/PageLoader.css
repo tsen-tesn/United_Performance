@@ -1,13 +1,11 @@
 .page-loader {
   position: fixed;
   z-index: 50;
-  inset: 0;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
   background: #12392f;
   color: #f3ead6;
   opacity: 1;
@@ -62,13 +60,10 @@
 }
 
 .page-loader-center-leaf {
-  position: absolute;
-  z-index: 1;
-  top: calc(50% - 90px);
-  left: 50%;
+  position: relative;
   width: clamp(110px, 25vw, 146px);
   height: auto;
-  translate: -50% 0;
+  margin-bottom: 4px;
   overflow: visible;
   filter: drop-shadow(0 7px 12px #071e1866);
   opacity: 0;
@@ -102,6 +97,25 @@
   animation: page-loader-water-rise 3.2s cubic-bezier(.22, .68, .25, 1) .3s both;
 }
 
+.page-loader-brand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translate(-50%, -50%);
+}
+
+.page-loader-leaves {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
 .page-loader-wave {
   position: absolute;
   bottom: 0;
@@ -125,25 +139,15 @@
 }
 
 .page-loader-title {
-  position: absolute;
-  top: calc(50% + 76px);
-  left: 50%;
-  z-index: 2;
   margin: 0;
   font-size: 19px;
   letter-spacing: 6px;
-  transform: translateX(-50%);
 }
 
 .page-loader-caption {
-  position: absolute;
-  top: calc(50% + 108px);
-  left: 50%;
-  z-index: 2;
   color: #f3ead6b3;
   font-size: 11px;
   letter-spacing: 3px;
-  transform: translateX(-50%);
 }
 
 @keyframes page-loader-leaf-fall {
