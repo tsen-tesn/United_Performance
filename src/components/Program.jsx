@@ -1,6 +1,53 @@
-import { Fragment, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { pieces } from "../data/content.js";
 import Modal from "./Modal.jsx";
+
+function ScrollableDescription({ text }) {
+  const descriptionRef = useRef(null);
+  const idleTimerRef = useRef(null);
+  const [isScrolling, setIsScrolling] = useState(false);
+  const [thumb, setThumb] = useState({ height: 0, offset: 0 });
+
+  const updateThumb = (element) => {
+    const trackHeight = Math.max(element.clientHeight - 4, 0);
+    const maxScroll = element.scrollHeight - element.clientHeight;
+    const height = Math.min(
+      trackHeight,
+      Math.max(24, trackHeight * element.clientHeight / element.scrollHeight),
+    );
+    const offset = maxScroll > 0
+      ? element.scrollTop / maxScroll * (trackHeight - height)
+      : 0;
+    setThumb({ height, offset });
+  };
+
+  useLayoutEffect(() => {
+    const element = descriptionRef.current;
+    if (element) updateThumb(element);
+    return () => window.clearTimeout(idleTimerRef.current);
+  }, [text]);
+
+  const handleScroll = (event) => {
+    updateThumb(event.currentTarget);
+    setIsScrolling(true);
+    window.clearTimeout(idleTimerRef.current);
+    idleTimerRef.current = window.setTimeout(() => setIsScrolling(false), 700);
+  };
+
+  return (
+    <div className={`piece-description-scroll${isScrolling ? " is-scrolling" : ""}`}>
+      <div ref={descriptionRef} className="piece-description" onScroll={handleScroll}>
+        {text}
+      </div>
+      <div className="piece-scrollbar" aria-hidden="true">
+        <span
+          className="piece-scrollbar-thumb"
+          style={{ height: `${thumb.height}px`, transform: `translateY(${thumb.offset}px)` }}
+        />
+      </div>
+    </div>
+  );
+}
 
 function FallingLeaves() {
   return (
@@ -53,7 +100,7 @@ export default function Program() {
           <h2>{selected.title}</h2>
           <p className="piece-modal-composer">曲 / {selected.composer}</p>
           <div className="piece-divider" />
-          <div className="piece-description">{selected.description}</div>
+          <ScrollableDescription text={selected.description} />
         </Modal>
       )}
     </section>
