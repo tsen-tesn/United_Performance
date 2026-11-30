@@ -263,7 +263,7 @@
   height: 44px;
   min-height: 44px;
   gap: 8px;
-  transform: translateY(-6px);
+  transform: translateY(-8px);
 }
 
 .school-card-logo-frame {
@@ -274,6 +274,7 @@
   width: 88px;
   height: 48px;
   overflow: hidden;
+  transform: translateX(10px);
 }
 
 .school-card-logo {
@@ -352,7 +353,7 @@
 .school-modal-logo {
   grid-area: logo;
   justify-self: center;
-  transform: translateX(-12px);
+  transform: translateX(-8px);
   width: 52px;
   max-height: 52px;
   object-fit: contain;
