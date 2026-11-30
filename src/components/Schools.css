@@ -309,6 +309,11 @@
   border-radius: 24px;
 }
 
+.school-modal:focus {
+  outline: 3px solid #6d8d78;
+  outline-offset: 3px;
+}
+
 .school-modal .modal-close {
   z-index: 2;
   top: 17px;
