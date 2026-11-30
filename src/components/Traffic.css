@@ -1,0 +1,137 @@
+.traffic-section {
+  background: #f9f8f5;
+}
+
+.traffic-section .section-heading::after {
+  width: min(140px, 72%);
+  height: 1px;
+  margin-top: 12px;
+  border: 0;
+  background: linear-gradient(90deg, #9a7956 0%, #9a7956 58%, transparent 100%);
+}
+
+.traffic-card {
+  padding: 20px;
+  border: 1px solid #e6e8df;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff 0%, #fbfaf6 100%);
+  box-shadow: 0 5px 16px #173f340d;
+  color: #405a52;
+}
+
+.traffic-location {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e7e9e2;
+}
+
+.traffic-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #718579;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.traffic-location h3 {
+  margin: 0 0 6px;
+  color: var(--pine);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.traffic-location p {
+  margin: 0;
+  color: #68756d;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.traffic-routes {
+  display: grid;
+  gap: 16px;
+  margin: 17px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.traffic-route {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.traffic-route-badge {
+  display: grid;
+  place-items: center;
+  min-height: 28px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.traffic-mrt-badge {
+  color: #285d43;
+}
+
+.traffic-bus-badge {
+  color: #85633c;
+}
+
+.traffic-route h4 {
+  margin: 2px 0 4px;
+  color: #263c32;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+
+.traffic-route p {
+  margin: 0;
+  color: #58675e;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.traffic-map {
+  position: relative;
+  height: 240px;
+  margin-top: 14px;
+  overflow: hidden;
+  border: 1px solid #dfe3dd;
+  border-radius: 12px;
+  background: #e8ece8;
+  box-shadow: 0 4px 12px #173f3412;
+}
+
+.traffic-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.traffic-map-link {
+  display: inline-block;
+  margin: 10px 0 0 2px;
+  color: #1a73e8;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.traffic-map-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 380px) {
+  .traffic-card {
+    padding: 16px;
+  }
+
+  .traffic-map {
+    height: 210px;
+  }
+}
+
