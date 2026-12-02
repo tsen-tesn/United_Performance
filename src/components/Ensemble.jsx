@@ -1,13 +1,38 @@
 import { useState } from "react";
+import {
+  bass_ensemble,
+  percussion_ensemble,
+  plucked_ensemble,
+  string_ensemble,
+  wind_ensemble,
+} from "../data/content.js";
+import leaf1 from "../assets/leaf/leaf_1.png";
+import wind1 from "../assets/wind/wind_1.png";
+import FallingLeaves from "./FallingLeaves.jsx";
 import Modal from "./Modal.jsx";
 
 const sections = [
-  { id: "pluck", name: "彈撥", members: [] },
-  { id: "bowed", name: "拉弦", members: [] },
-  { id: "wind", name: "吹管", members: [] },
-  { id: "bass", name: "低音", members: [] },
-  { id: "percussion", name: "打擊", members: [] },
+  { id: "pluck", name: "彈撥", instruments: plucked_ensemble },
+  { id: "bowed", name: "拉弦", instruments: string_ensemble },
+  { id: "wind", name: "吹管", instruments: wind_ensemble },
+  { id: "bass", name: "低音", instruments: bass_ensemble },
+  { id: "percussion", name: "打擊", instruments: percussion_ensemble },
 ];
+
+function Roster({ instruments }) {
+  return (
+    <div className="ensemble-roster">
+      {instruments.map(({ id, name, people }) => (
+        <section className="ensemble-roster-group" key={id}>
+          <h3>{name}</h3>
+          <ul className="ensemble-member-list">
+            {people.map((person) => <li key={person}>{person}</li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
 
 function SectionButton({ section, onSelect, children }) {
   const handleKeyDown = (event) => {
@@ -78,10 +103,16 @@ export default function Ensemble() {
   return (
     <section id="ensemble" className="ensemble-section section-spacing">
       <header className="ensemble-heading">
+        <p className="ensemble-eyebrow">ENSEMBLE · 團隊編制</p>
         <h2 className="section-heading">演出團隊</h2>
+        <p className="ensemble-intro">點選聲部，查看演出人員名單。</p>
       </header>
 
       <div className="ensemble-map-card">
+        <div className="ensemble-map-art" aria-hidden="true">
+          <img className="ensemble-map-wind" src={wind1} alt="" />
+          <img className="ensemble-map-leaf" src={leaf1} alt="" />
+        </div>
         <svg
           className="ensemble-map"
           viewBox="0 0 700 440"
@@ -123,21 +154,25 @@ export default function Ensemble() {
           <ellipse className="ensemble-conductor" cx="350" cy="420" rx="34" ry="14" />
           <text className="ensemble-conductor-label" x="350" y="450">指揮</text>
         </svg>
+        <p className="ensemble-map-hint">點選聲部區塊查看人員名單</p>
       </div>
 
       {selectedSection && (
         <Modal
           title={`${selectedSection.name}聲部名單`}
           className="ensemble-modal"
+          backdropDecoration={<FallingLeaves />}
           onClose={() => setSelectedSection(null)}
         >
+          <div className="ensemble-modal-art" aria-hidden="true">
+            <img className="ensemble-modal-wind" src={wind1} alt="" />
+            <img className="ensemble-modal-leaf" src={leaf1} alt="" />
+          </div>
           <span className="ensemble-modal-accent" />
           <p className="ensemble-modal-eyebrow">ENSEMBLE ROSTER</p>
           <h2>{selectedSection.name}聲部</h2>
-          {selectedSection.members.length > 0 ? (
-            <ul className="ensemble-member-list">
-              {selectedSection.members.map((member) => <li key={member}>{member}</li>)}
-            </ul>
+          {selectedSection.instruments.some(({ people }) => people.length > 0) ? (
+            <Roster instruments={selectedSection.instruments} />
           ) : (
             <div className="ensemble-empty-roster">
               <span className="ensemble-empty-mark" aria-hidden="true">♪</span>

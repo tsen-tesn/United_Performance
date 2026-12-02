@@ -1,5 +1,6 @@
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { pieces } from "../data/content.js";
+import FallingLeaves from "./FallingLeaves.jsx";
 import Modal from "./Modal.jsx";
 
 function ScrollableDescription({ text }) {
@@ -45,19 +46,6 @@ function ScrollableDescription({ text }) {
           style={{ height: `${thumb.height}px`, transform: `translateY(${thumb.offset}px)` }}
         />
       </div>
-    </div>
-  );
-}
-
-function FallingLeaves() {
-  return (
-    <div className="piece-leaf-layer" aria-hidden="true">
-      {Array.from({ length: 6 }, (_, index) => (
-        <svg key={index} className="piece-leaf" viewBox="0 0 24 32">
-          <path d="M12 1C8.6 4.9 2.5 11.2 3.5 18.3 4.2 23.1 8.2 28 12 31c4-3 7.6-7.9 8.5-12.8C21.7 11 15.5 4 12 1Z" />
-          <path d="M12 29C11.3 20.5 12.3 11 12 3M12 18l-5-5m5 9 5-5" className="piece-leaf-vein" />
-        </svg>
-      ))}
     </div>
   );
 }
