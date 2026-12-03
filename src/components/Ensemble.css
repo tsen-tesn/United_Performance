@@ -25,9 +25,14 @@
   margin-bottom: 8px;
 }
 
-.ensemble-section .section-heading::after {
-  width: 108px;
-  border-color: #a7b6a5;
+.ensemble-section .section-heading::after,
+#leadership .section-heading::after,
+#staff .section-heading::after {
+  width: min(140px, 72%);
+  height: 1px;
+  margin-top: 12px;
+  border: 0;
+  background: linear-gradient(90deg, #90a699 0%, #90a699 58%, transparent 100%);
 }
 
 .ensemble-intro {

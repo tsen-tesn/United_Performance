@@ -103,9 +103,8 @@ export default function Ensemble() {
   return (
     <section id="ensemble" className="ensemble-section section-spacing">
       <header className="ensemble-heading">
-        <p className="ensemble-eyebrow">ENSEMBLE · 團隊編制</p>
         <h2 className="section-heading">演出團隊</h2>
-        <p className="ensemble-intro">點選聲部，查看演出人員名單。</p>
+        <p className="ensemble-intro">點選聲部查看演出人員名單</p>
       </header>
 
       <div className="ensemble-map-card">
@@ -154,7 +153,6 @@ export default function Ensemble() {
           <ellipse className="ensemble-conductor" cx="350" cy="420" rx="34" ry="14" />
           <text className="ensemble-conductor-label" x="350" y="450">指揮</text>
         </svg>
-        <p className="ensemble-map-hint">點選聲部區塊查看人員名單</p>
       </div>
 
       {selectedSection && (
