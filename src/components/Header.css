@@ -2,12 +2,15 @@
   position: sticky;
   top: 0;
   z-index: 20;
+  isolation: isolate;
   background: linear-gradient(110deg, #fffdf7 0%, #f5f5e9 100%);
   border-bottom: 1px solid #e7e5d8;
   box-shadow: 0 4px 10px #173f3430;
 }
 
 .header-inner {
+  position: relative;
+  z-index: 1;
   height: 68px;
   display: flex;
   align-items: center;
@@ -135,6 +138,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 3px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
   max-height: calc(100vh - 76px);
   max-height: calc(100dvh - 76px);
   overflow-y: auto;
@@ -144,6 +151,14 @@
   border-radius: 0 0 15px 15px;
   background: #fffdf7;
   box-shadow: 0 10px 20px #163c2a1c;
+  transition: opacity .18s ease, transform .18s ease, visibility .18s;
+}
+
+.menu-panel.is-open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .menu-panel a {
@@ -183,5 +198,66 @@
 
   .brand-caption {
     font-size: 8px;
+  }
+}
+
+@media (min-width: 720px) {
+  .header-inner {
+    height: 82px;
+    max-width: 1296px;
+    margin: 0 auto;
+    padding-inline: clamp(24px, 4vw, 64px);
+  }
+
+  .brand-name {
+    font-size: 20px;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .menu-panel,
+  .menu-panel.is-open {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, .8vw, 14px);
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
+  }
+
+  .menu-panel a {
+    min-height: 42px;
+    padding: 8px clamp(8px, 1vw, 16px);
+    border: 0;
+    border-radius: 999px;
+    font-size: clamp(13px, 1.15vw, 15px);
+    white-space: nowrap;
+  }
+
+  .menu-panel a:hover {
+    background: #edf2e9;
+  }
+}
+
+@media (min-width: 720px) and (max-width: 900px) {
+  .menu-panel {
+    gap: 0;
+  }
+
+  .menu-panel a {
+    padding-inline: 7px;
+    font-size: 12px;
+    letter-spacing: .5px;
   }
 }

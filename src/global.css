@@ -37,7 +37,7 @@ button:focus-visible, a:focus-visible {
 }
 
 .site-shell {
-  width: min(100%, 428px);
+  width: min(100%, 1440px);
   margin: 0 auto;
   background: white;
   min-height: 100vh;
@@ -45,14 +45,14 @@ button:focus-visible, a:focus-visible {
 }
 
 .section-spacing {
-  padding: 42px 19px 38px;
+  padding: clamp(42px, 5vw, 72px) clamp(19px, 5vw, 72px);
 }
 
 .section-heading {
   color: var(--pine);
   font-weight: 400;
-  font-size: 24px;
-  letter-spacing: 4.32px;
+  font-size: clamp(24px, 2.5vw, 32px);
+  letter-spacing: clamp(3px, .42vw, 5px);
   margin: 0 0 28px 13px;
   text-shadow: 0 4px 4px #0003;
 }
@@ -94,6 +94,16 @@ button:focus-visible, a:focus-visible {
 .pending-content small {
   font-size: 12px;
   line-height: 1.8;
+}
+
+@media (min-width: 720px) {
+  .section-heading {
+    margin-bottom: 36px;
+  }
+
+  .pending-content {
+    min-height: 240px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

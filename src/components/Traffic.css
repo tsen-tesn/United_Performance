@@ -17,6 +17,8 @@
   background: linear-gradient(145deg, #fff 0%, #fbfaf6 100%);
   box-shadow: 0 5px 16px #173f340d;
   color: #405a52;
+  max-width: 920px;
+  margin-inline: auto;
 }
 
 .traffic-location {
@@ -104,6 +106,8 @@
   border-radius: 12px;
   background: #e8ece8;
   box-shadow: 0 4px 12px #173f3412;
+  max-width: 920px;
+  margin-inline: auto;
 }
 
 .traffic-map iframe {
@@ -121,6 +125,11 @@
   text-decoration: none;
 }
 
+.traffic-map-link {
+  position: relative;
+  left: max(0px, calc((100% - 920px) / 2));
+}
+
 .traffic-map-link:hover {
   text-decoration: underline;
 }
@@ -128,6 +137,38 @@
 @media (max-width: 380px) {
   .traffic-card {
     padding: 16px;
+  }
+
+  @media (min-width: 720px) {
+    .traffic-section > .section-heading {
+      max-width: 920px;
+      margin-inline: auto;
+      margin-bottom: 28px;
+    }
+
+    .traffic-card {
+      padding: clamp(24px, 3vw, 36px);
+    }
+
+    .traffic-location h3 {
+      font-size: 21px;
+    }
+
+    .traffic-route p {
+      font-size: 14px;
+    }
+
+    .traffic-map {
+      height: clamp(320px, 36vw, 460px);
+      margin-top: 20px;
+    }
+
+    .traffic-map-link {
+      display: block;
+      width: max-content;
+      margin: 12px auto 0;
+      left: auto;
+    }
   }
 
   .traffic-map {

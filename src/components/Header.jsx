@@ -22,12 +22,10 @@ export default function Header() {
         <button type="button" className={`menu-toggle ${open ? "is-open" : ""}`} aria-label={open ? "關閉選單" : "開啟選單"} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen((value) => !value)}>
           <span /><span /><span />
         </button>
-      </div>
-      {open && (
-        <nav id="main-navigation" className="menu-panel" aria-label="主要導覽">
+        <nav id="main-navigation" className={`menu-panel${open ? " is-open" : ""}`} aria-label="主要導覽">
           {links.map(([text, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{text}</a>)}
         </nav>
-      )}
+      </div>
     </header>
   );
 }

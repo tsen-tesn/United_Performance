@@ -63,9 +63,10 @@
 
 .schools-intro-title::after {
   display: block;
-  width: 98px;
+  width: calc(100% + 20px);
+  height: 1px;
   margin-top: 9px;
-  border-bottom: 1px solid #a9c5b1;
+  background: linear-gradient(90deg, #a9c5b1 0%, #a9c5b1 58%, transparent 100%);
   content: "";
 }
 
@@ -471,5 +472,60 @@
   }
   .school-modal-photo {
     height: 130px;
+  }
+}
+
+@media (min-width: 720px) {
+  .schools-intro {
+    min-height: 250px;
+    margin: calc(clamp(42px, 5vw, 72px) * -1) calc(clamp(19px, 5vw, 72px) * -1) 42px;
+    padding: 42px clamp(36px, 8vw, 120px);
+  }
+
+  .schools-intro-title {
+    font-size: clamp(32px, 3vw, 40px);
+  }
+
+  .schools-intro-eyebrow {
+    font-size: 12px;
+  }
+
+  .schools-intro-description {
+    font-size: 14px;
+  }
+
+  .school-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+
+  .school-card {
+    height: 340px;
+  }
+
+  .school-card-image {
+    height: 235px;
+  }
+
+  .school-card-separator {
+    display: none;
+  }
+
+  .school-card-info h3 {
+    font-size: 23px;
+  }
+
+  .school-modal.ensemble-modal {
+    width: min(560px, calc(100vw - 80px));
+    height: min(78dvh, 760px);
+  }
+}
+
+@media (min-width: 1100px) {
+  .school-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
   }
 }

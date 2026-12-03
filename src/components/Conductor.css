@@ -196,3 +196,65 @@
     padding: 16px;
   }
 }
+
+@media (min-width: 720px) {
+  .conductor-hero {
+    margin: calc(clamp(42px, 5vw, 72px) * -1) calc(clamp(19px, 5vw, 72px) * -1) 36px;
+    padding: 48px clamp(36px, 8vw, 120px) 38px;
+  }
+
+  .conductor-identity,
+  .conductor-bio {
+    max-width: 980px;
+    margin-inline: auto;
+  }
+
+  .conductor-identity {
+    gap: 24px;
+  }
+
+  .conductor-portrait {
+    width: 120px;
+    height: 120px;
+    flex-basis: 120px;
+  }
+
+  .conductor-name {
+    font-size: 34px;
+  }
+
+  .conductor-bio {
+    margin-top: 24px;
+    font-size: 15px;
+  }
+
+  .conductor-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 980px;
+    margin-inline: auto;
+  }
+
+  .conductor-info-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .conductor-info-card {
+    padding: 24px;
+  }
+
+  .conductor-info-card h2 {
+    font-size: 19px;
+  }
+
+  .conductor-list {
+    font-size: 14px;
+  }
+
+  .conductor-back-link {
+    display: flex;
+    width: max-content;
+    max-width: 980px;
+    margin: 24px auto 0;
+  }
+}
