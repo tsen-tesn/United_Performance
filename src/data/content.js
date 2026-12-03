@@ -52,9 +52,6 @@ export const credits = {
   sponsors: ["友來文化企業社", "沃思多媒體影像工作室"],
 };
 
-export const poerformer_ensemble =[
-  
-];
 
 export const string_ensemble = [
   {id: "gouhu", name: "高胡", people: ["楊　鎮", "魏子恩"]},
@@ -73,12 +70,12 @@ export const wind_ensemble = [
 ];
 
 export const plucked_ensemble = [
-  {id: "pipa", name: "琵琶", people: ["許瑋庭", "林孜諭", "李侑勳", "黃湘期"]},
+  {id: "yangqin", name: "揚琴", people: ["朱依岑"]},
   {id: "liuqin", name: "柳琴", people: ["曹芷睿", "徐婉珍", "劉馥瑄"]},
+  {id: "pipa", name: "琵琶", people: ["許瑋庭", "林孜諭", "李侑勳", "黃湘期"]},
   {id: "zhongruan", name: "中阮", people: ["陳郁文", "程椿庭", "張晉愷", "林采臻"]},
   {id: "daruan", name: "大阮", people: ["曾　峰"]},
-  {id: "guqin", name: "古箏", people: ["林姵岑"]},
-  {id: "yangqin", name: "揚琴", people: ["朱依岑"]}
+  {id: "guqin", name: "古箏", people: ["林姵岑"]}
 ];
 export const bass_ensemble = [
   {id: "Cello", name: "大提琴", people: ["黃絢俞", "張鈞皓", "葉文凱", "許之寧"]},
