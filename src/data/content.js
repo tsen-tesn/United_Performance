@@ -90,7 +90,7 @@ export const percussion_ensemble = [
 export const cadre = [
   {id: "general_coordinator", name: "總召", people: ["賴宥菖"]},
   {id: "secretary", name: "秘書", people: ["陳彥岑", "謝明劭", "李書涵", "徐婉珍"]},
-  {id: "band_stage", name: "樂團&舞台", people: ["李昕穎", "侯君翰", "馬基翰", "楊　鎮"]},
-  {id: "public_visual", name: "公關&美宣", people: ["孫珮芯", "徐宇辰", "徐靖甯"]},
+  {id: "band_stage", name: "樂團、舞台", people: ["李昕穎", "侯君翰", "馬基翰", "楊　鎮"]},
+  {id: "public_visual", name: "公關、美宣", people: ["孫珮芯", "徐宇辰", "徐靖甯"]},
   {id: "maneuverable", name: "機動", people: ["蔡亞勳", "鄭丞晏"]}
 ];

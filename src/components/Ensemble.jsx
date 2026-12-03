@@ -166,7 +166,6 @@ export default function Ensemble() {
           <img className="leadership-leaf leadership-leaf-two" src={leaf4} alt="" />
         </div>
         <header className="leadership-heading">
-          <p className="leadership-eyebrow">LEADERSHIP · 籌備團隊</p>
           <h2 className="section-heading">幹部團隊</h2>
         </header>
         <div className="cadre-roster" aria-label="幹部名單">

@@ -471,6 +471,14 @@
   }
 }
 
+@media (max-width: 600px) {
+  .cadre-roster {
+    border-color: #d7e1d6;
+    background: #fffefae8;
+    box-shadow: 0 14px 34px #1c3e2e14, inset 0 1px #ffffff;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ensemble-modal {
     animation: none;
