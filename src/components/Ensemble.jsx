@@ -193,7 +193,6 @@ export default function Ensemble() {
             <img className="ensemble-modal-leaf" src={leaf1} alt="" />
           </div>
           <span className="ensemble-modal-accent" />
-          <p className="ensemble-modal-eyebrow">ENSEMBLE ROSTER</p>
           <h2>{selectedSection.name}</h2>
           {selectedSection.instruments.some(({ people }) => people.length > 0) ? (
             <Roster instruments={selectedSection.instruments} />

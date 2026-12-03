@@ -7,6 +7,10 @@
     linear-gradient(180deg, #f0f4ef 0%, #e5eee7 38%, #f3f6f1 70%, #e3ece5 100%);
 }
 
+.schools-section.has-modal {
+  z-index: 21;
+}
+
 .schools-intro {
   position: relative;
   isolation: isolate;
@@ -286,8 +290,7 @@
   pointer-events: none;
 }
 
-.school-card-logo-original-color,
-.school-modal-logo-original-color {
+.school-card-logo-original-color {
   filter: none;
 }
 
@@ -298,83 +301,47 @@
   color: #718078;
 }
 
-.school-modal {
+.school-modal.ensemble-modal {
   width: min(390px, calc(100vw - 72px));
   height: min(68dvh, 560px);
   max-height: calc(100dvh - 48px);
-  padding: 26px 24px 18px;
-  overflow: hidden;
-  background: #faf7f2;
-  border: 1px solid #e8e2d9;
-  border-radius: 24px;
-}
-
-.school-modal:focus {
-  outline: none;
-  border: 3px solid transparent;
-  background:
-    linear-gradient(#faf7f2, #faf7f2) padding-box,
-    linear-gradient(135deg, #a8c6ae 0%, #6d8d78 34%, #d2e1cd 58%, #496a57 100%) border-box;
-  box-shadow: 0 18px 45px #0004, 0 0 18px #6d8d7850;
-}
-
-.school-modal .modal-close {
-  z-index: 2;
-  top: 17px;
-  right: 17px;
-  color: #536473;
-  font-size: 34px;
+  padding: 20px 24px;
 }
 
 .school-modal-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 52px;
-  grid-template-areas:
-    "university logo"
-    "club logo";
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  column-gap: 12px;
-  row-gap: 0;
+  width: 100%;
   flex: 0 0 auto;
-  padding: 17px 0;
-  margin: 0 -2px 14px;
-  border-bottom: 1px solid #d5d9dc;
+  padding: 0 0 12px;
+  margin: 0 0 14px;
+  border-bottom: 1px solid #dfe5dc;
 }
 
-.school-modal-header h2 {
-  grid-area: university;
+.school-modal .school-modal-header h2 {
   margin: 0 0 4px;
   color: #263c4b;
   font-size: 23px;
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: 1.1px;
+  text-align: center;
 }
 
 .school-modal-university {
-  grid-area: club;
   margin: 0;
   color: #718294;
   font-size: 17px;
   letter-spacing: 1.4px;
-}
-
-.school-modal-logo {
-  grid-area: logo;
-  justify-self: center;
-  transform: translateX(-8px);
-  width: 52px;
-  max-height: 52px;
-  object-fit: contain;
-  opacity: .45;
-  filter: brightness(0);
-}
-
-.school-modal-logo-original-color {
-  filter: none;
+  text-align: center;
 }
 
 .school-modal-photo {
+  position: relative;
+  z-index: 1;
   flex: 0 0 auto;
   width: 100%;
   height: 150px;
@@ -389,6 +356,8 @@
 }
 
 .school-modal-content {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-height: 0;
   overflow: hidden;
@@ -494,10 +463,10 @@
     height: 44px;
     min-height: 44px;
   }
-  .school-modal {
+  .school-modal.ensemble-modal {
     padding: 22px 18px 16px;
   }
-  .school-modal-header h2 {
+  .school-modal .school-modal-header h2 {
     font-size: 20px;
   }
   .school-modal-photo {

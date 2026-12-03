@@ -1,5 +1,7 @@
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { pieces } from "../data/content.js";
+import leaf1 from "../assets/leaf/leaf_1.png";
+import wind1 from "../assets/wind/wind_1.png";
 import FallingLeaves from "./FallingLeaves.jsx";
 import Modal from "./Modal.jsx";
 
@@ -81,10 +83,15 @@ export default function Program() {
       {selected && (
         <Modal
           title={selected.title}
-          className="piece-modal"
+          className="ensemble-modal piece-modal"
           backdropDecoration={<FallingLeaves />}
           onClose={() => setSelected(null)}
         >
+          <div className="ensemble-modal-art" aria-hidden="true">
+            <img className="ensemble-modal-wind" src={wind1} alt="" />
+            <img className="ensemble-modal-leaf" src={leaf1} alt="" />
+          </div>
+          <span className="ensemble-modal-accent" />
           <h2>{selected.title}</h2>
           <p className="piece-modal-composer">曲 / {selected.composer}</p>
           <div className="piece-divider" />

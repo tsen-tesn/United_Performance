@@ -218,12 +218,6 @@
   background: linear-gradient(90deg, #173f34, #78947c 65%, #d0b77e);
 }
 
-.ensemble-modal .modal-close {
-  z-index: 3;
-  top: 12px;
-  right: 13px;
-}
-
 .ensemble-modal-eyebrow {
   position: relative;
   z-index: 1;

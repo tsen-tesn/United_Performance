@@ -7,6 +7,7 @@ import leaf4 from "../assets/leaf/leaf_4.png";
 import wind1 from "../assets/wind/wind_1.png";
 import wind2 from "../assets/wind/wind_2.png";
 import Placeholder from "./Placeholder.jsx";
+import FallingLeaves from "./FallingLeaves.jsx";
 import Modal from "./Modal.jsx";
 
 function SchoolDescription({ sections }) {
@@ -64,7 +65,7 @@ function SchoolDescription({ sections }) {
 export default function Schools() {
   const [selected, setSelected] = useState(null);
   return (
-    <section id="schools" className="schools-section section-spacing">
+    <section id="schools" className={`schools-section section-spacing${selected ? " has-modal" : ""}`}>
       <header className="schools-intro">
         <img className="schools-intro-wind" src={wind1} alt="" />
         <img className="schools-intro-leaf schools-intro-leaf-one" src={leaf1} alt="" />
@@ -111,21 +112,31 @@ export default function Schools() {
             ))}
           </div>
       </div>
-      {selected && <Modal title={`${selected.name}介紹`} className="school-modal" onClose={() => setSelected(null)} showCloseButton={false}>
-        <div className="school-modal-header">
-          <h2>{selected.university}</h2>
-          <p className="school-modal-university">{selected.name}</p>
-          {selected.logo && <img className={`school-modal-logo${selected.id === "sizhu" ? " school-modal-logo-original-color" : ""}`} src={selected.logo} alt={`${selected.name} Logo`} />}
-        </div>
-        {selected.image ? <img className={`school-modal-photo${selected.id === "sizhu" ? " school-photo-bright" : ""}`} src={selected.image} alt={`${selected.name}照片`} /> : <Placeholder className="school-modal-photo" label="社團照片待補" />}
-        <div className="school-modal-content">
-          <SchoolDescription sections={[
-            { title: "社團命名", text: selected.clubNaming },
-            { title: "社團介紹", text: selected.description },
-            { title: "學校介紹", text: selected.schoolDescription },
-          ]} />
-        </div>
-      </Modal>}
+      {selected && (
+        <Modal
+          title={`${selected.name}介紹`}
+          className="ensemble-modal school-modal"
+          backdropDecoration={<FallingLeaves />}
+          onClose={() => setSelected(null)}
+        >
+          <div className="ensemble-modal-art" aria-hidden="true">
+            <img className="ensemble-modal-wind" src={wind1} alt="" />
+          </div>
+          <span className="ensemble-modal-accent" />
+          <header className="school-modal-header">
+            <h2>{selected.name}</h2>
+            <p className="school-modal-university">{selected.university}</p>
+          </header>
+          {selected.image ? <img className={`school-modal-photo${selected.id === "sizhu" ? " school-photo-bright" : ""}`} src={selected.image} alt={`${selected.name}照片`} /> : <Placeholder className="school-modal-photo" label="社團照片待補" />}
+          <div className="school-modal-content">
+            <SchoolDescription sections={[
+              { title: "社團命名", text: selected.clubNaming },
+              { title: "社團介紹", text: selected.description },
+              { title: "學校介紹", text: selected.schoolDescription },
+            ]} />
+          </div>
+        </Modal>
+      )}
     </section>
   );
 }

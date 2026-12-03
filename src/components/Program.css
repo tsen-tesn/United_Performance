@@ -136,19 +136,14 @@
   z-index: 1;
   height: min(420px, 78vh);
   max-height: min(78vh, 680px);
-  border: 1px solid rgba(154, 121, 86, 0.22);
-  background: linear-gradient(155deg, #fffefa, #f7f3ea);
-  box-shadow: 0 22px 60px rgba(8, 34, 25, 0.28);
-  animation: piece-modal-appear 240ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .piece-modal h2 {
-  font-size: 27px;
-  letter-spacing: 2px;
+  text-align: left;
 }
 
 .piece-modal-composer {
-  font-size: 16px;
+  font-size: 14px;
   color: #718e80;
   margin: 0;
   letter-spacing: 1px;

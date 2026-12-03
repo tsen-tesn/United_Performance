@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import Header from "./components/Header.jsx";
 import Home from "./components/Home.jsx";
 import About from "./components/About.jsx";
@@ -15,6 +16,11 @@ function App() {
   const isSchoolsPage = path === "/schools";
   const isTeamPage = path === "/team";
   const isConductorPage = path === "/conductor";
+
+  useLayoutEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView();
+  }, []);
 
   return (
     <div className="site-shell">
