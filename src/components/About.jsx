@@ -3,7 +3,7 @@ import concertPhoto from "../assets/concert.png";
 import philosophyPhoto from "../assets/philosophy.jpg";
 import conductorPhoto from "../assets/conductor.jpg";
 const sections = [
-  { id: "concert", 
+  { id: "concert", // test
     label: "公演介紹", 
     detail: `本次公演集結北部六所大專院校國樂社
              共同舉辦「北部大專院校聯合國樂公演」
