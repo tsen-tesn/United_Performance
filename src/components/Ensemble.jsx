@@ -194,7 +194,7 @@ export default function Ensemble() {
           </div>
           <span className="ensemble-modal-accent" />
           <p className="ensemble-modal-eyebrow">ENSEMBLE ROSTER</p>
-          <h2>{selectedSection.name}聲部</h2>
+          <h2>{selectedSection.name}</h2>
           {selectedSection.instruments.some(({ people }) => people.length > 0) ? (
             <Roster instruments={selectedSection.instruments} />
           ) : (

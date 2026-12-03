@@ -54,37 +54,39 @@ export const credits = {
 
 
 export const string_ensemble = [
-  {id: "gouhu", name: "高胡", people: ["楊　鎮", "魏子恩"]},
-  {id: "erhu", name: "二胡", people: ["陳宥中", "廖家佑", "謝明劭", "蔡亞勳", "尤寬哲", "丘世宇", "枋志深", "李昕穎", "高靖叡", "吳聿耘", "黃郁翔", "施奕安", "林明叡", "李昕芸", "陳嘉恩", "洪祐陞", "林軒楷"]},
-  {id: "zhonghu", name: "中胡", people: ["謝欣達", "顏靖侑"]}
+  {id: "gouhu", name: "高胡", people: ["魏子恩" ,"楊　鎮"]},
+  {id: "erhu", name: "二胡 I", people: ["尤寬哲", "陳宥中", "李昕穎", "謝明劭", "施奕安", "林軒楷", "廖家佑", "吳聿耘"]},
+  {id: "erhu_2", name: "二胡 II", people: ["陳嘉恩", "洪祐陞", "黃郁翔", "蔡亞勳", "丘世宇", "李昕芸", "高靖叡", "枋志深", "林明叡",]},
+  {id: "zhonghu", name: "中胡", people: ["顏靖侑", "謝欣達"]}
 ];
 
 export const wind_ensemble = [
   {id: "goushen", name: "高笙", people: ["陳彥岑", "李書涵"]},
-  {id: "bangdi", name: "梆笛", people: ["林郁清"]},
-  {id: "chudi", name: "曲笛", people: ["徐宇辰", "廖建勳", "林紀綸", "朱茜云"]},
-  {id: "dadi", name: "大笛", people: ["余沁紋"]},
-  {id: "gousou", name: "高嗩", people: ["馬基翰", "紀文凱"]},
+  {id: "zhongsheng", name: "中笙", people: ["崔宸敏", "宋旻哲"]},
+  {id: "bangdi", name: "梆笛", people: ["林郁清", "朱茜云", "余沁紋"]},
+  {id: "chudi", name: "曲笛", people: ["林紀綸", "徐宇辰", "廖建勳"]},
+  {id: "dadi", name: "大笛", people: ["朱茜云", "余沁紋"]},
+  {id: "gousou", name: "高嗩", people: ["紀文凱", "馬基翰"]},
   {id: "zhongsou", name: "中嗩", people: ["郭宏毅"]},
   {id: "tsizhongsou", name: "次中嗩", people: ["張騰元"]}
 ];
 
 export const plucked_ensemble = [
-  {id: "yangqin", name: "揚琴", people: ["朱依岑"]},
-  {id: "liuqin", name: "柳琴", people: ["曹芷睿", "徐婉珍", "劉馥瑄"]},
-  {id: "pipa", name: "琵琶", people: ["許瑋庭", "林孜諭", "李侑勳", "黃湘期"]},
-  {id: "zhongruan", name: "中阮", people: ["陳郁文", "程椿庭", "張晉愷", "林采臻"]},
+  {id: "yangqin", name: "揚琴", people: ["朱依岑", "林宥澄"]},
+  {id: "liuqin", name: "柳琴", people: ["曹芷睿", "徐婉珍", "劉馥瑄", "邱子珊"]},
+  {id: "pipa", name: "琵琶", people: ["李侑勳", "林孜諭", "許瑋庭", "黃湘期"]},
+  {id: "zhongruan", name: "中阮", people: ["程椿庭", "張晉愷", "林采臻", "陳郁文"]},
   {id: "daruan", name: "大阮", people: ["曾　峰"]},
   {id: "guqin", name: "古箏", people: ["林姵岑"]}
 ];
 
 export const bass_ensemble = [
-  {id: "Cello", name: "大提琴", people: ["黃絢俞", "張鈞皓", "葉文凱", "許之寧"]},
-  {id: "DoubleBass", name: "低音提琴", people: ["陳奕旭"]}
+  {id: "Cello", name: "Cello", people: ["黃絢俞", "許之寧", "張鈞皓", "葉文凱"]},
+  {id: "DoubleBass", name: "Bass", people: ["陳奕旭"]}
 ];
 
 export const percussion_ensemble = [
-  {id: "dagi", name: "打擊", people: ["趙子緯", "徐靖甯", "鄭丞晏", "佐竹佳音", "侯君翰", "孫珮芯", "林宥澄", "易昀立"]}
+  {id: "dagi", name: "打擊", people: ["趙子緯", "侯君翰",  "鄭丞晏", "佐竹佳音", "徐靖甯","孫珮芯", "林宥澄", "易昀立"]}
 ];
 
 export const cadre = [
