@@ -34,7 +34,7 @@ export default function Home() {
             <h1 className="hero-title" aria-label="風行春漾">
               <img src={word0} alt="" />
             </h1>
-            <p className="hero-tagline">風起於微，水漾於宏</p>
+            <p className="hero-tagline">風起於微．水漾於宏</p>
             <div className="event-info" aria-label="演出資訊">
               <p>12/8（二） 18:30 入場｜19:00 開始</p>
               <p>北科學生活動中心 1F 大禮堂</p>
