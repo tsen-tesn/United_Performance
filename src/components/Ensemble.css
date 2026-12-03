@@ -2,9 +2,9 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 8% 18%, #d7e5d688, transparent 34%),
-    radial-gradient(ellipse at 100% 82%, #eadfc94d, transparent 38%),
-    linear-gradient(155deg, #f8f7f2, #eef2eb);
+    radial-gradient(ellipse at 8% 18%, #cbdccba6, transparent 38%),
+    radial-gradient(ellipse at 100% 82%, #e8d8ba78, transparent 43%),
+    linear-gradient(145deg, #f8f6ef, #e7eee5);
 }
 
 .ensemble-heading {
@@ -342,7 +342,7 @@
   padding: 8px 18px;
   border: 1px solid #ffffffbd;
   border-radius: 20px;
-  background: #fffefa80;
+  background: linear-gradient(120deg, #fffefaeb 0%, #edf1e9e3 58%, #f3eadbdc 100%);
   box-shadow: 0 14px 34px #1c3e2e0d, inset 0 1px #ffffffa6;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -474,7 +474,7 @@
 @media (max-width: 600px) {
   .cadre-roster {
     border-color: #d7e1d6;
-    background: #fffefae8;
+    background: linear-gradient(120deg, #fffefaf5 0%, #e9efe5f2 58%, #f0e5d2f0 100%);
     box-shadow: 0 14px 34px #1c3e2e14, inset 0 1px #ffffff;
   }
 }
