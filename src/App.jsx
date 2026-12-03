@@ -3,6 +3,7 @@ import Home from "./components/Home.jsx";
 import About from "./components/About.jsx";
 import Schools from "./components/Schools.jsx";
 import Team from "./components/Team.jsx";
+import Conductor from "./components/Conductor.jsx";
 import Program from "./components/Program.jsx";
 import Traffic from "./components/Traffic.jsx";
 import Footer from "./components/Footer.jsx";
@@ -13,13 +14,14 @@ function App() {
   const path = window.location.pathname.slice(basePath.length).replace(/\/+$/, "") || "/";
   const isSchoolsPage = path === "/schools";
   const isTeamPage = path === "/team";
+  const isConductorPage = path === "/conductor";
 
   return (
     <div className="site-shell">
       <PageLoader />
       <Header />
       <main>
-        {isSchoolsPage ? <Schools /> : isTeamPage ? <Team /> : (
+        {isSchoolsPage ? <Schools /> : isTeamPage ? <Team /> : isConductorPage ? <Conductor /> : (
           <>
             <Home />
             <About />

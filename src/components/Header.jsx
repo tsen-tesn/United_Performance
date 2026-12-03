@@ -1,7 +1,7 @@
 import { useState } from "react";
 const baseUrl = import.meta.env.BASE_URL;
 const links = [
-  ["首頁", `${baseUrl}#home`], ["關於我們", `${baseUrl}#about`], ["曲目介紹", `${baseUrl}#program`],
+  ["首頁", `${baseUrl}#home`], ["關於我們", `${baseUrl}#about`], ["指揮介紹", `${baseUrl}conductor`], ["曲目介紹", `${baseUrl}#program`],
   ["參演學校", `${baseUrl}schools`], ["人員名單", `${baseUrl}team`],
 ];
 export default function Header() {
