@@ -59,7 +59,7 @@ export default function Conductor() {
             <p className="conductor-title">師承 陳加南 甘佳勳</p>
           </div>
         </div>
-        <p className="conductor-bio">　　跨足工程與國樂藝術之青年指揮與作曲家。現任多個國樂團指導老師與指揮，並創辦「T.L Studio 一起玩音樂工作室」及「沃思多媒體影像工作室」，兼具樂團指揮詮釋、節目製作籌劃、團隊營運與音樂創作全方位能力。受邀為國立臺北科技大學及臺中市立臺中高工等創作國樂合奏作品。</p>
+        <p className="conductor-bio">　　跨足工程與國樂藝術之青年指揮與作曲家。現任多個國樂團指導老師與指揮，並創辦「T.L Studio 一起玩音樂工作室」及「沃思多媒體影像工作室」，兼具樂團指揮詮釋、節目製作籌劃、團隊營運與音樂創作全方位能力。曾受邀為國立臺北科技大學及臺中市立臺中高工等創作國樂合奏作品。</p>
       </header>
 
       <div className="conductor-content">
