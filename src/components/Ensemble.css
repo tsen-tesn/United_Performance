@@ -52,9 +52,7 @@
   overflow: hidden;
   border: 1px solid #ffffffbd;
   border-radius: 26px;
-  background:
-    radial-gradient(ellipse at 100% 0%, #ffffffa6, transparent 42%),
-    linear-gradient(145deg, #fffefaad, #f8f7f0a8);
+  background: linear-gradient(120deg, #fffefaeb 0%, #edf1e9e3 58%, #f3eadbdc 100%);
   box-shadow: 0 20px 48px #1c3e2e12, 0 2px 8px #1c3e2e08;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -449,6 +447,14 @@
   background: linear-gradient(90deg, #90a699 0%, #90a699 58%, transparent 100%);
 }
 
+.leadership-subtitle {
+  margin: 4px 0 0 13px;
+  color: #6d7d70;
+  font-size: 11px;
+  letter-spacing: .6px;
+  line-height: 1.7;
+}
+
 .leadership-section .cadre-roster {
   position: relative;
   z-index: 1;
@@ -472,7 +478,8 @@
 }
 
 @media (max-width: 600px) {
-  .cadre-roster {
+  .cadre-roster,
+  .ensemble-map-card {
     border-color: #d7e1d6;
     background: linear-gradient(120deg, #fffefaf5 0%, #e9efe5f2 58%, #f0e5d2f0 100%);
     box-shadow: 0 14px 34px #1c3e2e14, inset 0 1px #ffffff;

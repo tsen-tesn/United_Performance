@@ -167,6 +167,7 @@ export default function Ensemble() {
         </div>
         <header className="leadership-heading">
           <h2 className="section-heading">幹部團隊</h2>
+          <p className="leadership-subtitle">115-1 北部大專院校聯合公演．籌備小組</p>
         </header>
         <div className="cadre-roster" aria-label="幹部名單">
           {cadre.map(({ id, name, people }) => (
