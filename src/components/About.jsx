@@ -26,7 +26,6 @@ const sections = [
 
   { id: "conductor",
     label: "指揮介紹",
-    name: "賴宥菖",
     tone: "conductor",
     imageSide: "left",
     image: conductorPhoto,
@@ -72,10 +71,7 @@ export default function About() {
             <a className={`about-summary about-summary-link ${section.imageSide}`} href={`${import.meta.env.BASE_URL}${section.href}`}>
               <img className="about-photo" src={section.image} alt="" />
               <span>
-                <span className="about-summary-label">
-                  {section.label}
-                  <span className="about-conductor-name">{section.name}</span>
-                </span>
+                <span className="about-summary-label">{section.label}</span>
                 <span className="about-summary-indicator" aria-hidden="true" />
               </span>
             </a>
