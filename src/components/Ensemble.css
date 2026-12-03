@@ -338,10 +338,136 @@
   letter-spacing: 1px;
 }
 
+.cadre-roster {
+  padding: 8px 18px;
+  border: 1px solid #ffffffbd;
+  border-radius: 20px;
+  background: #fffefa80;
+  box-shadow: 0 14px 34px #1c3e2e0d, inset 0 1px #ffffffa6;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.cadre-roster-group {
+  display: grid;
+  grid-template-columns: minmax(94px, .8fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 14px;
+  padding: 15px 3px;
+}
+
+.cadre-roster-group + .cadre-roster-group {
+  border-top: 1px solid #90a69945;
+}
+
+.cadre-roster-group h3 {
+  margin: 0;
+  color: #294d3d;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.cadre-roster-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  color: #46564b;
+  font-size: 13px;
+  line-height: 1.8;
+  list-style: none;
+}
+
+.leadership-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 40px;
+}
+
+.leadership-art {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.leadership-wind {
+  position: absolute;
+  right: -25%;
+  bottom: -5%;
+  width: 125%;
+  max-width: 560px;
+  opacity: .08;
+}
+
+.leadership-leaf {
+  position: absolute;
+  width: clamp(38px, 11vw, 58px);
+  opacity: .14;
+  filter: drop-shadow(0 5px 8px #203b2c1a);
+}
+
+.leadership-leaf-one {
+  top: 13%;
+  right: 9%;
+  transform: rotate(24deg);
+}
+
+.leadership-leaf-two {
+  bottom: 12%;
+  left: 7%;
+  width: clamp(44px, 13vw, 68px);
+  opacity: .1;
+  transform: rotate(-24deg);
+}
+
+.leadership-heading {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 24px;
+}
+
+.leadership-eyebrow {
+  margin: 0 0 6px 13px;
+  color: #768a7a;
+  font-family: sans-serif;
+  font-size: 9px;
+  letter-spacing: 2.4px;
+}
+
+.leadership-section .section-heading {
+  margin-bottom: 0;
+  color: var(--pine);
+  text-shadow: 0 4px 4px #0003;
+}
+
+.leadership-section .section-heading::after {
+  background: linear-gradient(90deg, #90a699 0%, #90a699 58%, transparent 100%);
+}
+
+.leadership-section .cadre-roster {
+  position: relative;
+  z-index: 1;
+}
+
 @media (max-width: 380px) {
   .ensemble-map-card {
     padding-right: 7px;
     padding-left: 7px;
+  }
+
+  .cadre-roster {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .cadre-roster-group {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 9px;
   }
 }
 

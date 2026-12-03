@@ -77,10 +77,20 @@ export const plucked_ensemble = [
   {id: "daruan", name: "大阮", people: ["曾　峰"]},
   {id: "guqin", name: "古箏", people: ["林姵岑"]}
 ];
+
 export const bass_ensemble = [
   {id: "Cello", name: "大提琴", people: ["黃絢俞", "張鈞皓", "葉文凱", "許之寧"]},
   {id: "DoubleBass", name: "低音提琴", people: ["陳奕旭"]}
 ];
+
 export const percussion_ensemble = [
   {id: "dagi", name: "打擊", people: ["趙子緯", "徐靖甯", "鄭丞晏", "佐竹佳音", "侯君翰", "孫珮芯", "林宥澄", "易昀立"]}
+];
+
+export const cadre = [
+  {id: "general_coordinator", name: "總召", people: ["賴宥菖"]},
+  {id: "secretary", name: "秘書", people: ["陳彥岑", "謝明劭", "李書涵", "徐婉珍"]},
+  {id: "band_stage", name: "樂團&舞台", people: ["李昕穎", "侯君翰", "馬基翰", "楊　鎮"]},
+  {id: "public_visual", name: "公關&美宣", people: ["孫珮芯", "徐宇辰", "徐靖甯"]},
+  {id: "maneuverable", name: "機動", people: ["蔡亞勳", "鄭丞晏"]}
 ];

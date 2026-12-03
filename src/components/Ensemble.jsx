@@ -1,13 +1,17 @@
 import { useState } from "react";
 import {
   bass_ensemble,
+  cadre,
   percussion_ensemble,
   plucked_ensemble,
   string_ensemble,
   wind_ensemble,
 } from "../data/content.js";
 import leaf1 from "../assets/leaf/leaf_1.png";
+import leaf2 from "../assets/leaf/leaf_2.png";
+import leaf4 from "../assets/leaf/leaf_4.png";
 import wind1 from "../assets/wind/wind_1.png";
+import wind2 from "../assets/wind/wind_2.png";
 import FallingLeaves from "./FallingLeaves.jsx";
 import Modal from "./Modal.jsx";
 
@@ -154,6 +158,28 @@ export default function Ensemble() {
           <text className="ensemble-conductor-label" x="350" y="450">指揮</text>
         </svg>
       </div>
+
+      <section id="leadership" className="leadership-section">
+        <div className="leadership-art" aria-hidden="true">
+          <img className="leadership-wind" src={wind2} alt="" />
+          <img className="leadership-leaf leadership-leaf-one" src={leaf2} alt="" />
+          <img className="leadership-leaf leadership-leaf-two" src={leaf4} alt="" />
+        </div>
+        <header className="leadership-heading">
+          <p className="leadership-eyebrow">LEADERSHIP · 籌備團隊</p>
+          <h2 className="section-heading">幹部團隊</h2>
+        </header>
+        <div className="cadre-roster" aria-label="幹部名單">
+          {cadre.map(({ id, name, people }) => (
+            <section className="cadre-roster-group" key={id}>
+              <h3>{name}</h3>
+              <ul>
+                {people.map((person) => <li key={person}>{person}</li>)}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
 
       {selectedSection && (
         <Modal
