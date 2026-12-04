@@ -309,6 +309,10 @@
   padding: 20px 24px;
 }
 
+.school-modal.ensemble-modal:focus-visible {
+  outline-color: transparent;
+}
+
 .school-modal-header {
   position: relative;
   z-index: 1;
