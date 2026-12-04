@@ -21,6 +21,15 @@
   min-width: 0;
 }
 
+.modal-panel:focus {
+  outline: none;
+}
+
+.modal-panel:focus-visible {
+  outline: 3px solid #d6a879;
+  outline-offset: -3px;
+}
+
 @media (max-width: 420px) {
   .modal-backdrop {
     padding: 14px;
