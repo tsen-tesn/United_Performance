@@ -62,6 +62,14 @@
   background: linear-gradient(140deg, #587F6B, #244738);
 }
 
+.about-concert.expanded {
+  background: linear-gradient(145deg, #8cbcb2 0%, #5b9287 45%, #2A5B51 82%);
+}
+
+.about-philosophy.expanded {
+  background: linear-gradient(140deg, #587F6B 0%, #3c634f 52%, #244738 82%);
+}
+
 .about-conductor {
   background: linear-gradient(155deg, #627E7C, #203C40);
 }
@@ -364,5 +372,58 @@
     margin-inline: 14px;
     padding: 18px;
     font-size: 14px;
+  }
+}
+
+@media (min-width: 960px) {
+  .about-section {
+    transition: grid-template-columns .35s ease;
+  }
+
+  .about-section > .about-tile {
+    min-height: 373px;
+  }
+
+  .about-section > .about-tile > .about-summary {
+    height: 373px;
+  }
+
+  .about-section.has-expanded > .about-tile:not(.expanded) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .about-section.expanded-concert {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, .8fr));
+  }
+
+  .about-section.expanded-philosophy {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 2fr) minmax(0, .8fr);
+  }
+
+  .about-section.expanded-concert .about-tile.expanded,
+  .about-section.expanded-philosophy .about-tile.expanded {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    min-height: 340px;
+  }
+
+  .about-section.expanded-concert .about-tile.expanded .about-summary,
+  .about-section.expanded-philosophy .about-tile.expanded .about-summary {
+    height: auto;
+    min-height: 340px;
+  }
+
+  .about-section.expanded-concert .about-tile.expanded .about-detail-panel,
+  .about-section.expanded-philosophy .about-tile.expanded .about-detail-panel {
+    align-items: center;
+    min-width: 0;
+  }
+
+  .about-section.expanded-concert .about-tile.expanded .about-detail,
+  .about-section.expanded-philosophy .about-tile.expanded .about-detail {
+    margin-block: 0;
+    max-height: none;
   }
 }

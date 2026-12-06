@@ -64,7 +64,7 @@ export default function About() {
   }, []);
 
   return (
-    <section ref={aboutSectionRef} id="about" className={`about-section ${expanded ? "has-expanded" : ""}`} aria-label="公演介紹">
+    <section ref={aboutSectionRef} id="about" className={`about-section ${expanded ? `has-expanded expanded-${expanded}` : ""}`} aria-label="公演介紹">
       {sections.map((section) => (
         <article key={section.id} data-about-tile={section.id} className={`about-tile about-${section.tone} ${visibleSections.includes(section.id) ? "is-visible" : ""} ${expanded === section.id ? "expanded" : ""}`}>
           {section.href ? (
