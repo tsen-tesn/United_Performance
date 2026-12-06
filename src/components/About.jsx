@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import concertPhoto from "../assets/concert.png";
 import philosophyPhoto from "../assets/philosophy.jpg";
 import conductorPhoto from "../assets/conductor.jpg";
-const sections = [//test
+const sections = [
   { id: "concert", 
     label: "公演介紹", 
     detail: `本次公演集結北部六所大專院校國樂社
