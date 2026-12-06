@@ -1,6 +1,5 @@
 .home-section {
-  height: clamp(680px, calc(100svh - 103px), 890px);
-  min-height: 680px;
+  min-height: clamp(680px, calc(100svh - 103px), 890px);
   position: relative;
   overflow: hidden;
   color: #f3ead6;
@@ -192,7 +191,7 @@
 
 @media (min-width: 720px) {
   .home-section {
-    height: clamp(680px, calc(100svh - 82px), 900px);
+    min-height: clamp(680px, calc(100svh - 82px), 900px);
   }
 
   .hero-art::before {
@@ -228,6 +227,10 @@
 }
 
 @media (min-width: 900px) {
+  .home-section {
+    height: clamp(680px, calc(100svh - 82px), 900px);
+  }
+
   .hero-art::before {
     top: 50%;
     left: 27%;
@@ -295,6 +298,25 @@
   .hero-scroll {
     font-size: 13px;
     letter-spacing: 4px;
+  }
+}
+
+@media not all and (min-width: 900px) {
+  .hero-art {
+    min-height: inherit;
+    height: auto;
+    flex-direction: column;
+    padding: 32px 0 27px;
+  }
+
+  .hero-content {
+    margin-block: auto;
+  }
+
+  .hero-scroll {
+    position: static;
+    margin-top: 24px;
+    transform: none;
   }
 }
 
