@@ -211,6 +211,11 @@
     transform: translateY(-35px);
   }
 
+  .hero-wind-bottom {
+    width: min(120%, 920px);
+    max-width: none;
+  }
+
   .hero-content {
     width: min(100% - 64px, 560px);
   }
@@ -350,7 +355,7 @@
     width: 60px;
     height: 1px;
     margin: 24px auto 0;
-    background: #d5bd8c80;
+    background: linear-gradient(90deg, transparent, #d5bd8c80 50%, transparent);
   }
 
   .event-info {

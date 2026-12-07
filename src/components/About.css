@@ -426,4 +426,13 @@
     margin-block: 0;
     max-height: none;
   }
+
+  .about-section.expanded-concert .about-tile.expanded .about-detail {
+    margin-inline: 14px 24px;
+  }
+
+  .about-section.expanded-concert .about-tile.expanded .about-detail,
+  .about-section.expanded-philosophy .about-tile.expanded .about-detail {
+    transform: translateX(-12px);
+  }
 }

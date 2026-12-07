@@ -73,7 +73,7 @@ export const wind_ensemble = [
 
 export const plucked_ensemble = [
   {id: "yangqin", name: "揚琴", people: ["朱依岑", "林宥澄"]},
-  {id: "liuqin", name: "柳琴", people: ["曹芷睿", "徐婉珍", "劉馥瑄", "邱子珊"]},
+  {id: "liuqin", name: "柳琴", people: ["曹芷睿", "徐婉珍", "劉馥瑄"]},
   {id: "pipa", name: "琵琶", people: ["李侑勳", "林孜諭", "許瑋庭", "黃湘期"]},
   {id: "zhongruan", name: "中阮", people: ["程椿庭", "張晉愷", "林采臻", "陳郁文"]},
   {id: "daruan", name: "大阮", people: ["曾　峰"]},
