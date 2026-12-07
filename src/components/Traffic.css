@@ -2,6 +2,13 @@
   background: #f9f8f5;
 }
 
+@media (min-width: 720px) {
+  .traffic-section > .section-heading {
+    max-width: 920px;
+    margin-inline: auto;
+  }
+}
+
 .traffic-section .section-heading::after {
   width: min(140px, 72%);
   height: 1px;

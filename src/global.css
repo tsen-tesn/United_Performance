@@ -37,7 +37,7 @@ button:focus-visible, a:focus-visible {
 }
 
 .site-shell {
-  width: min(100%, 1440px);
+  width: min(100%, 1600px);
   margin: 0 auto;
   background: white;
   min-height: 100vh;

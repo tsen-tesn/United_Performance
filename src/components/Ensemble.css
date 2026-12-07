@@ -255,6 +255,26 @@
   text-align: center;
 }
 
+.ensemble-modal-title {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.ensemble-modal-title h2 {
+  margin: 0;
+}
+
+.ensemble-modal-title-leaf {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 36px;
+  opacity: .28;
+  transform: translateY(-50%) rotate(22deg);
+}
+
 .ensemble-empty-roster {
   position: relative;
   z-index: 1;
@@ -548,9 +568,9 @@
     grid-column: 1;
     grid-row: 1;
     min-width: 0;
-    width: 100%;
+    width: 86%;
     max-width: none;
-    margin-inline: 0;
+    margin-inline: auto;
   }
 
   .ensemble-section > .ensemble-heading .section-heading,
@@ -574,6 +594,7 @@
   .ensemble-map-card,
   .leadership-section .cadre-roster {
     box-sizing: border-box;
+    width: 86%;
     height: 290px;
   }
 
@@ -589,7 +610,9 @@
   }
 
   .leadership-heading {
+    width: 86%;
     margin-bottom: 22px;
+    margin-inline: auto;
   }
 
   .cadre-roster {

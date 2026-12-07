@@ -74,7 +74,7 @@ export default function PageLoader() {
           </g>
         </svg>
         <span className="page-loader-title">風行春漾</span>
-        <span className="page-loader-caption">風起於微，水漾於宏</span>
+        <span className="page-loader-caption">風起於微．水漾於宏</span>
       </div>
       <div className="page-loader-leaves" aria-hidden="true">
         {leaves.map((leaf, index) => (

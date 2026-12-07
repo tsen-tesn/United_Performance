@@ -190,10 +190,12 @@ export default function Ensemble() {
         >
           <div className="ensemble-modal-art" aria-hidden="true">
             <img className="ensemble-modal-wind" src={wind1} alt="" />
-            <img className="ensemble-modal-leaf" src={leaf1} alt="" />
           </div>
           <span className="ensemble-modal-accent" />
-          <h2>{selectedSection.name}</h2>
+          <div className="ensemble-modal-title">
+            <img className="ensemble-modal-title-leaf" src={leaf1} alt="" />
+            <h2>{selectedSection.name}</h2>
+          </div>
           {selectedSection.instruments.some(({ people }) => people.length > 0) ? (
             <Roster instruments={selectedSection.instruments} />
           ) : (

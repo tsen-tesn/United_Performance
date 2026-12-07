@@ -6,6 +6,7 @@ export default function Footer() {
       <div className="credit-block"><h3>主辦單位</h3>{credits.hosts.map((name) => <p key={name}>{name}</p>)}</div>
       <div className="credit-block"><h3>指導單位</h3>{credits.advisors.map((name) => <p key={name}>{name}</p>)}</div>
       <div className="credit-block"><h3>贊助單位</h3>{credits.sponsors.map((name) => <p key={name}>{name}</p>)}</div>
+      <p className="footer-attribution">© 網站設計與製作｜沃斯多媒體影像工作室</p>
     </footer>
   );
 }
